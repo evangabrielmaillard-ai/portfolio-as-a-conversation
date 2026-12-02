@@ -936,6 +936,7 @@ function initChips(rotate = false) {
     button.type='button'; button.className='chip chip-primary'; button.textContent=item[lang];
     button.onclick=()=>chooseQuestion(item);
     container.insertBefore(button,document.getElementById('shuffleChips'));
+    seenSuggestions.delete(item.id);
     seenSuggestions.add(item.id);
   });
   if (rotate) container.querySelector('.chip-primary')?.focus();
@@ -982,7 +983,9 @@ function addFollowupChips(parentEl, context) {
     const btn=document.createElement('button'); btn.type='button'; btn.className='followup-chip';
     btn.textContent=item[lang]; btn.disabled=busy;
     btn.onclick=()=>chooseQuestion(item);
-    wrap.appendChild(btn); seenSuggestions.add(item.id);
+    wrap.appendChild(btn);
+    seenSuggestions.delete(item.id);
+    seenSuggestions.add(item.id);
   });
   parentEl.appendChild(wrap);
 }
@@ -1455,7 +1458,10 @@ function buildMatcher() {
 }
 
 function buildLoucheOuPas() {
-  return buildCase('louche');
+  return buildCase('louche') + `<div class="case-links">
+    <a class="secondary-action" href="https://louche-ou-pas.fr/comparatif-chatgpt-gemini" target="_blank" rel="noopener noreferrer">${lang==='fr'?'Voir le fonctionnement du moteur':'See how the engine works'} ↗</a>
+    <a class="secondary-action" href="https://louche-ou-pas.fr/se-sensibiliser" target="_blank" rel="noopener noreferrer">${lang==='fr'?'Découvrir les épisodes':'Explore the training episodes'} ↗</a>
+  </div>`;
 }
 
 
@@ -1531,7 +1537,7 @@ const PANELS = {
   offres:      { icon:'🤖', label:{fr:'Agent IA — Offres commerciales',en:'AI Agent — Quote processing'}, sub:{fr:'Email → CRM · 272 offres · 0 saisies',en:'Email → CRM · 272 quotes · 0 entries'}, build:buildOffres },
   agents:      { icon:'🧩', label:{fr:'Architecture agents IA',en:'AI Agent Architecture'}, sub:{fr:'IA = décision · Make = exécution',en:'AI = decision · Make = execution'}, build:buildAgents },
   matcher:     { icon:'🔗', label:{fr:'Matcher Pipedrive × Lemlist',en:'Pipedrive × Lemlist Matcher'}, sub:{fr:'Attribution marketing · 0 clé commune',en:'Marketing attribution · 0 shared key'}, build:buildMatcher },
-  louche:      { icon:'🕵️', label:{fr:'Louche ou Pas',en:'Louche or Not'}, sub:{fr:'Détection scams & phishing · React + Supabase',en:'Scam & phishing detection · React + Supabase'}, build:buildLoucheOuPas },
+  louche:      { icon:'🕵️', label:{fr:'Louche ou Pas',en:'Louche ou Pas'}, sub:{fr:'Moteur · tests · sensibilisation',en:'Engine · tests · training'}, build:buildLoucheOuPas },
   veilleagent: { icon:'🤖', label:{fr:'Agent IA Hermes — VPS Docker',en:'Hermes AI Agent — VPS Docker'}, sub:{fr:'Docker · MCP · Telegram · incident géré',en:'Docker · MCP · Telegram · incident handled'}, build:buildVeilleAgent },
   plan90:      { icon:'📅', label:{fr:'Plan 90 jours',en:'90-day plan'}, sub:{fr:'Comprendre · Livrer · Structurer',en:'Understand · Ship · Structure'}, build:buildPlan90 },
   failures:    { icon:'💡', label:{fr:'Ce qui n\'a pas marché',en:'What didn\'t work'}, sub:{fr:'Feedcasse · Carnetto · leçons',en:'Feedcasse · Carnetto · lessons'}, build:buildFailures },

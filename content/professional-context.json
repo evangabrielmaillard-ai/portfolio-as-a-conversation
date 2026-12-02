@@ -13,7 +13,7 @@
       "topic": "louche",
       "status": "observed_project_work",
       "fact": "Evan a signalé une régression d’analyse des captures et demandé un premier avis utile lorsque les informations sont incomplètes, avec la liste des éléments manquants. Un assistant a implémenté des correctifs et rapporté des tests. Cela documente du pilotage produit, des retours d’usage et de l’itération avec l’IA.",
-      "unknowns": "Ne pas présenter les tests exécutés par l’assistant comme écrits ou exécutés manuellement par Evan. La vérification du parcours complet de capture restait à terminer dans l’échange consulté."
+      "unknowns": "Les correctifs et essais ont été réalisés avec assistance IA. Éviter les garanties générales sur la lecture de toutes les captures."
     },
     {
       "topic": "seo",
@@ -84,8 +84,8 @@
     {
       "topic": "louche",
       "status": "deployed_project_work",
-      "fact": "Louche ou Pas a reçu un encart de soutien facultatif et des corrections de publication. Une politique de chargement des scripts plus restrictive a été déployée après observation, avec contrôles des parcours publics. Les tests ont été exécutés avec assistance IA.",
-      "unknowns": "Aucun taux de précision, taux de conversion, revenu ou trafic actuel indépendamment vérifié. Les tests publics ne couvrent pas le backoffice authentifié."
+      "fact": "Louche ou Pas a expérimenté le soutien facultatif et le second avis. Le parcours public a ensuite été recentré sur l’analyse gratuite et les épisodes de sensibilisation. Une politique de chargement des scripts plus restrictive a été déployée et vérifiée sur des parcours publics.",
+      "unknowns": "Présenter le don et le second avis payant comme des expérimentations historiques, pas comme l’offre actuelle. Aucun revenu ni taux de conversion établi."
     },
     {
       "topic": "seo",
@@ -188,6 +188,30 @@
       "status": "confirmed_by_evan",
       "fact": "Louche ou Pas analyse des messages, e-mails, captures et QR codes en français. Le bilan décrit une analyse structurée en signaux et une interface de revue du jeu de données.",
       "unknowns": "Aucun taux de précision indépendant à citer. Rester au niveau des fonctionnalités et de la méthode."
+    },
+    {
+      "topic": "louche",
+      "status": "documented_project_work",
+      "fact": "Le moteur articule extraction structurée par Gemini, contrôles techniques indépendants sur les liens, règles de verdict et mémoire de cas relus. Des ressemblances trop faibles, incertaines ou contradictoires ne doivent pas décider à elles seules.",
+      "unknowns": "Ne présente pas les rapprochements comme un entraînement de Gemini. Aucun seuil interne ou détail des messages reçus à publier."
+    },
+    {
+      "topic": "louche",
+      "status": "documented_project_work",
+      "fact": "Le changement de génération de Gemini a été évalué sur un jeu de messages relus. Le banc de comparaison regarde les erreurs, les échecs, la durée et le coût. Sur le banc, le modèle plus récent avec les anciennes consignes rassurait trop sur certaines arnaques. Les consignes et les règles ont ensuite été ajustées et retestées. Le rejeu des réponses existantes isole les changements de règles, sans nouvel appel au modèle.",
+      "unknowns": "Résultats sur des jeux internes. Aucun taux de précision général ou indépendant. Ne pas attribuer à Evan l’écriture manuelle des correctifs ou l’exécution personnelle de tous les tests."
+    },
+    {
+      "topic": "louche",
+      "status": "documented_project_work",
+      "fact": "Un lien soumis seul et une capture incomplète appellent des réserves différentes. Une capture montrant un bouton sans destination visible déclenche une demande de contexte. Le décodage QR peut conserver le texte déjà saisi et ajouter les informations extraites sans ouvrir la destination.",
+      "unknowns": "L’absence de signal fort ou un lien qui semble normal ne garantit pas l’authenticité du message ou du site."
+    },
+    {
+      "topic": "louche",
+      "status": "documented_project_work",
+      "fact": "Le projet intègre des épisodes de sensibilisation tirés de familles d’arnaques observées et réécrits. L’utilisateur choisit quoi faire à chaque étape et reçoit une explication. Les décisions et abandons servent à examiner le parcours.",
+      "unknowns": "Les données de parcours n’établissent pas un effet pédagogique ni un résultat commercial mesuré."
     }
   ]
 }

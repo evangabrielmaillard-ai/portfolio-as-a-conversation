@@ -33,9 +33,16 @@ const Conversation = (() => {
     ['quote-lines','pipeline','Pourquoi le devis multi-produits posait problème ?','Why were multi-product quotes a problem?'],
     ['quote-detail','pipeline','Présentez le fonctionnement du flux de devis','Show me how the quote flow works'],
     ['quote-human','pipeline','Quelle différence entre commandes, devis et offres ?','How do orders, quotes and sales offers differ?'],
-    ['louche-decisions','louche','Quelles corrections après l’incident de contenu ?','What changed after the content incident?'],
-    ['louche-incomplete','louche','Comment le produit traite-t-il les informations incomplètes ?','What does your product say when information is missing?'],
+    ['louche-engine','louche','Comment le moteur de Louche ou Pas rend-il son verdict ?','How does the Louche ou Pas engine reach a verdict?'],
+    ['louche-model','louche','Qu’a changé le passage à un nouveau modèle dans Louche ou Pas ?','What changed when Louche ou Pas switched models?'],
+    ['louche-replay','louche','Comment testez-vous les nouvelles versions de Louche ou Pas ?','How do you test new versions of Louche ou Pas?'],
+    ['louche-memory','louche','Comment Louche ou Pas apprend-il des cas relus ?','How does Louche ou Pas learn from reviewed cases?'],
+    ['louche-incomplete','louche','Que fait Louche ou Pas avec une capture incomplète ?','How does Louche ou Pas handle an incomplete screenshot?'],
+    ['louche-qr','louche','Comment Louche ou Pas vérifie-t-il un QR code ?','How does Louche ou Pas check a QR code?'],
+    ['louche-training','louche','Pourquoi Louche ou Pas propose-t-il des épisodes de sensibilisation ?','Why does Louche ou Pas offer training episodes?'],
+    ['louche-decisions','louche','Qu’avez-vous changé après un incident sur Louche ou Pas ?','What changed after a Louche ou Pas incident?'],
     ['louche-role','louche','Quel est votre rôle dans Louche ou Pas ?','What is your role in Louche ou Pas?'],
+    ['louche-case','louche','Montrez-moi la fiche du moteur de Louche ou Pas','Show me the Louche ou Pas engine case study'],
     ['veille-why','veille','Quel est l’objectif de votre agent de veille subventions ?','What is your grants-monitoring agent for?'],
     ['veille-trust','veille','Comment éviter une recommandation d’aide trompeuse ?','How do you avoid a misleading grant recommendation?'],
     ['image-batch','imagegen','528 images : combien sont vraiment utilisables ?','528 images: how many are actually usable?'],
@@ -60,13 +67,19 @@ const Conversation = (() => {
   function topicForPanel(panel){return panelTopics[panel] || null;}
   function detectTopic(text,fallback='general') {
     const t=normalize(text);
+    if (/\blouche\b/.test(t)) return 'louche';
     const patterns=[['catalogue-content',/descriptions?|enrichissement.*claude|enrichment.*claude/],['reporting',/tableau de bord|dashboard|reporting|kpi/],['hermes',/hermes|telegram|harness|harnais|agent ia sur un vps/],['web',/tendex|whiptruck|catalogues? industriels?|catalogue migration|migration des catalogues|catalogue.*cms/],['pipeline',/offres? incompletes?|incomplete quotes?|doublons?.*pipedrive|duplicates?.*pipedrive/],['crm',/formulaires?|wordpress.*pipedrive|form to crm/],['orders',/commandes?|orders?|plus fier|most proud/],['pipeline',/devis|quotes?|offres? commerciales|sales offers/],['louche',/louche|incident|production issue|arnaque|scam/],['imagegen',/images?|visuels?|528/],['veille',/subvention|grants?|veille/],['seo',/seo|merchant|mesure|measurement|trafic/],['prospection',/prospect|lemlist|campagne|campaign/],['prototype',/prototype/],['crm',/crm|pipedrive/],['limits',/limites?|skills stop|competences|pas fonctionne|did not work/],['fit',/poste|recrut|our need|notre besoin|job|role/],['ai',/niveau|level|toi meme|yourself|modeles?|models?|outils?|tools?/]];
     return patterns.find(([,pattern])=>pattern.test(t))?.[0] || fallback;
   }
   function pick({topic='general',asked=[],seen=[],preferred=[],count=3,landing=false}={}) {
+    if (count < 1) return [];
     const askedSet=new Set(asked.map(normalize));
     const seenSet=new Set(seen);
     const eligible=catalog.filter(q=>![q.fr,q.en,q.id].some(s=>askedSet.has(normalize(s))));
+    const loucheAngles=catalog.filter(q=>q.id.startsWith('louche-'));
+    const unaskedAngles=loucheAngles.filter(q=>eligible.includes(q));
+    const angles=unaskedAngles.length ? unaskedAngles : loucheAngles;
+    const louche=angles.find(q=>!seenSet.has(q.id)) || seen.map(id=>angles.find(q=>q.id===id)).find(Boolean);
     const preferredIds=Array.isArray(preferred)?preferred:[];
     const initial=['proud','level','hermes-pilot','catalogue-launch'];
     const scored=eligible.map((q,index)=>({q,score:
@@ -76,17 +89,18 @@ const Conversation = (() => {
       (!landing&&q.topic===topic?40:0) - index/100
     })).sort((a,b)=>b.score-a.score);
     if(landing) {
-      const chosen=[];
+      const chosen=[louche];
       for(const {q} of scored) {
         if(chosen.length>=count)break;
         if(!chosen.some(x=>x.topic===q.topic))chosen.push(q);
       }
-      for(const {q} of scored) {if(chosen.length>=count)break;if(!chosen.includes(q))chosen.push(q);}
+      for(const {q} of scored) {if(chosen.length>=count)break;if(q.topic!=='louche'&&!chosen.includes(q))chosen.push(q);}
       return chosen;
     }
-    // Keep two topic-specific directions even when other topics are fresher.
-    const relevant=scored.filter(x=>x.q.topic===topic || preferredIds.includes(x.q.id));
-    const selected=relevant.slice(0,Math.min(2,count)).map(x=>x.q);
+    // Keep a Louche ou Pas question alongside the suggestions for the current topic.
+    const relevant=scored.filter(({q})=>q.id!==louche.id && q.topic===topic);
+    const selected=relevant.slice(0,Math.min(topic==='louche'?1:2,count-1)).map(x=>x.q);
+    selected.push(louche);
     if(selected.length<count) {
       const bridge=scored.find(x=>x.q.topic!==topic && preferredIds.includes(x.q.id) && !selected.includes(x.q))
         || scored.find(x=>x.q.topic!==topic && !selected.includes(x.q));

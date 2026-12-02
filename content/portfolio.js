@@ -150,51 +150,55 @@ const PORTFOLIO_CASES = {
   },
   "louche": {
     "title": {
-      "fr": "Louche ou Pas : construire et exploiter",
-      "en": "Louche ou Pas: build and operate"
+      "fr": "Louche ou Pas : le moteur et ses itérations",
+      "en": "Louche ou Pas: the engine and how it evolved"
     },
     "problem": {
-      "fr": "Construire un service d’analyse de messages suspects et exploiter sa chaîne de contenu.",
-      "en": "Build a suspicious-message analysis service and operate its content pipeline."
+      "fr": "Aider quelqu’un à prendre une décision face à un SMS, un e-mail, une capture ou un QR code suspect. Le résultat doit expliquer les signaux et proposer une vérification concrète.",
+      "en": "Help someone decide what to do about a suspicious text, email, screenshot or QR code. The result should explain the warning signs and suggest a practical check."
     },
-    "architecture": {
-      "fr": "Application React/TypeScript, Supabase et Stripe. Agent sur VPS conteneurisé, outils MCP et tâches planifiées pour la veille et la publication. Validation humaine sur les actions sensibles.",
-      "en": "React/TypeScript application with Supabase and Stripe. Containerised VPS agent, MCP tools and scheduled monitoring and publishing tasks. Human approval for sensitive actions."
-    },
-    "results": {
-      "fr": "Service et agent décrits comme déployés. Le cas démontre la construction et l’exploitation ; aucun volume d’utilisateurs ni taux de détection validé n’est fourni.",
-      "en": "Service and agent are reported as deployed. This case demonstrates building and operations; no user volume or validated detection rate is provided."
-    },
-    "limits": {
-      "fr": "Un incident d’écrasement de contenu a conduit à corriger l’outil, restaurer le contenu et privilégier des ajouts non destructifs. L’analyse d’un message ne garantit pas l’absence d’arnaque.",
-      "en": "A content overwrite incident led to a tool fix, content restoration and a preference for non-destructive additions. Message analysis cannot guarantee the absence of a scam."
-    },
-    "lesson": {
-      "fr": "Le fonctionnement en production exige des droits limités, des opérations réversibles et une supervision humaine.",
-      "en": "Production operation requires limited permissions, reversible operations and human oversight."
+    "contribution": {
+      "fr": "J’ai fondé Louche ou Pas et je pilote les choix produit : ce que le moteur doit expliquer, les cas où il doit demander du contexte et les parcours à améliorer. Je m’appuie sur des assistants pour implémenter les changements et vérifier les régressions.",
+      "en": "I founded Louche ou Pas and guide the product choices: what the engine should explain, when it needs more context, and which user journeys to improve. I work with AI assistants on implementation and regression checks."
     },
     "decision": {
-      "fr": "Après un écrasement de contenu, privilégier les ajouts non destructifs et la validation humaine des opérations sensibles.",
-      "en": "After a content overwrite, favour non-destructive additions and human approval for sensitive operations."
+      "fr": "Je confie au modèle la lecture du message et l’extraction des signaux. Le moteur combine ensuite contrôles des liens, règles de décision et rapprochement avec des cas relus pour produire le niveau de risque.",
+      "en": "I use the model to read the message and extract warning signs. The engine then combines link checks, decision rules and comparisons with reviewed cases to determine the risk level."
+    },
+    "architecture": {
+      "fr": "Un message peut être lu, ses liens contrôlés et son contexte comparé à des exemples relus. La comparaison aide à reconnaître une campagne qui revient ou un message légitime copié avec un autre lien. Le texte des autres messages n’apparaît pas dans le résultat.",
+      "en": "The engine can read a message, check its links and compare it with reviewed examples. That helps recognise recurring campaigns or legitimate messages copied with a different link. Other people’s message text never appears in the result."
+    },
+    "results": {
+      "fr": "Le changement de génération de Gemini a révélé des cas où le moteur rassurait trop. Le travail a porté sur les consignes, les règles et les erreurs d’extraction. Un banc compare des modèles sur des cas relus. Un rejeu distinct permet de tester l’effet d’une modification des règles à partir des réponses déjà enregistrées, sans refaire les appels IA.",
+      "en": "A change of Gemini generation exposed cases where the engine was too reassuring. The work covered instructions, rules and extraction errors. A benchmark compares models on reviewed cases. A separate replay tool tests rule changes with previous model outputs, without new AI calls."
+    },
+    "limits": {
+      "fr": "Une capture peut montrer un bouton sans sa destination. Dans ce cas, le moteur donne un premier avis sur les éléments visibles et indique le contexte à fournir. Les essais internes guident les corrections. Ils ne donnent pas un taux de détection indépendant et un risque faible ne garantit pas l’authenticité.",
+      "en": "A screenshot can show a button without its destination. The engine gives an initial assessment of visible information and explains what else is needed. Internal tests guide fixes. They do not establish an independently validated detection rate, and low risk does not guarantee authenticity."
+    },
+    "lesson": {
+      "fr": "L’itération a continué côté produit : les QR codes sont lus sans être ouverts et complètent le message saisi. Le site propose aussi des épisodes interactifs où l’on prend des décisions et découvre les conséquences de ses choix. Hermes intervient séparément pour la veille et le contenu.",
+      "en": "Iteration continued on the product side: QR codes are decoded without opening them and add to the message already entered. The site also offers interactive episodes where people make decisions and see their consequences. Hermes is a separate workflow for monitoring and content."
     },
     "discussion": {
-      "fr": "Quelles actions laisser à l’agent, lesquelles soumettre à validation, et comment revenir en arrière en cas d’erreur ?",
-      "en": "Which actions should the agent take, which should need approval, and how can a mistake be reversed?"
+      "fr": "Dans votre produit IA, quelles erreurs mériteraient un cas de test permanent ?",
+      "en": "Which errors in your AI product would merit a permanent test case?"
     },
     "steps": {
       "fr": [
-        "Veille",
-        "Agent",
-        "Outils MCP",
-        "Publication",
-        "Supervision"
+        "Message, capture ou QR code",
+        "Extraction des signaux",
+        "Contrôle des liens",
+        "Règles et cas relus",
+        "Verdict et conseils"
       ],
       "en": [
-        "Monitoring",
-        "Agent",
-        "MCP tools",
-        "Publishing",
-        "Oversight"
+        "Message, screenshot or QR code",
+        "Extract signals",
+        "Check links",
+        "Apply rules and reviewed cases",
+        "Verdict and next steps"
       ]
     }
   },
