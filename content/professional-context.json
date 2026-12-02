@@ -110,6 +110,84 @@
       "status": "deliverable_prepared_with_ai",
       "fact": "Extraction d’un catalogue à partir du marquage de subvention existant et rattachement des variantes à leurs gammes, avec mention explicite de l’héritage.",
       "unknowns": "Un marquage ou un héritage dans le fichier ne confirme pas l’éligibilité réglementaire d’une variante."
+    },
+    {
+      "topic": "crm",
+      "status": "confirmed_by_evan",
+      "fact": "Rapport Pipedrive hebdomadaire orchestré dans Make et envoyé à la direction. La diffusion a été élargie en octobre 2026.",
+      "unknowns": "Aucun gain de temps ni volume mesuré. Les résultats et destinataires restent internes."
+    },
+    {
+      "topic": "stock",
+      "status": "confirmed_by_evan",
+      "fact": "Export CSV de disponibilité avec Make : un flux distributeur en production et un second en test au moment du bilan.",
+      "unknowns": "Les quantités et noms des distributeurs ne sont pas publiés. Aucun gain mesuré."
+    },
+    {
+      "topic": "seo",
+      "status": "deliverable_prepared_with_ai",
+      "fact": "Pipeline de contenu SEO : planning dans un tableur, rédaction, passe éditoriale, validation Slack et publication WordPress. Deux blueprints Make importables ont été livrés.",
+      "unknowns": "Un blueprint livré ne prouve pas une exécution entièrement autonome en production."
+    },
+    {
+      "topic": "seo",
+      "status": "confirmed_by_evan",
+      "fact": "Après migration, création de contenus pour 90 pages réparties sur neuf silos et intégration de dix guides. Le renommage de catégories s’appuie sur les requêtes B2B observées et a été mis en ligne le 19 novembre 2026 selon le bilan.",
+      "unknowns": "Les positions et gains de trafic avant/après ne sont pas établis. La perte de mesure liée au consentement est une estimation."
+    },
+    {
+      "topic": "seo",
+      "status": "confirmed_by_evan",
+      "fact": "Sur Google Ads, création d’un compte et structuration de campagnes par famille produit, avec correction du périmètre géographique. Sur la recherche interne, réimport des références pour corriger l’indexation.",
+      "unknowns": "Aucun chiffre de performance Google Ads à présenter au titre de cette mise à jour."
+    },
+    {
+      "topic": "veille",
+      "status": "observed_project_work",
+      "fact": "Évolution du catalogue avec un filtre d’éligibilité alimenté par un champ produit, testé sur une famille.",
+      "unknowns": "L’adaptation de l’import automatique reste à confirmer. Un filtre ne tranche pas l’éligibilité à une aide."
+    },
+    {
+      "topic": "crm",
+      "status": "analysis_only",
+      "fact": "Analyse des écrasements et des correspondances entre ERP et CRM ; préparation d’un fichier de mapping et d’hypothèses à vérifier avec les prestataires.",
+      "unknowns": "Origine exacte des anomalies et déploiement du correctif non établis."
+    },
+    {
+      "topic": "product-data",
+      "status": "deliverable_prepared_with_ai",
+      "fact": "Automatisation de la saisie de fiches produit sur une plateforme tierce et préparation d’une passation. Bilan récent : périmètre d’environ 422 fiches.",
+      "unknowns": "Les chiffres correspondent à des stades différents et ne permettent pas d’établir le nombre final de fiches effectivement publiées."
+    },
+    {
+      "topic": "prospection",
+      "status": "confirmed_by_evan",
+      "fact": "Préparation de séquences sectorielles et consolidation de dix campagnes. En l’absence de réponse sur un angle générique, passage à des messages centrés sur le produit et l’objet manipulé.",
+      "unknowns": "Pas de taux de réponse ni de preuve de ventes attribuables à la nouvelle approche."
+    },
+    {
+      "topic": "prospection",
+      "status": "deliverable_prepared_with_ai",
+      "fact": "Préparation d’une base de réactivation de contacts de salons et d’un plan de relance. Rapprochement CRM/prospection repris sous forme d’export Excel et de critères simplifiés.",
+      "unknowns": "L’envoi de la campagne salons et les écritures dans le CRM ne sont pas confirmés. Un rapprochement par chronologie ne démontre pas la causalité."
+    },
+    {
+      "topic": "reporting",
+      "status": "deliverable_prepared_with_ai",
+      "fact": "Audit d’un tableau de bord Excel : normalisation des dates et des schémas, comparaisons annuelles et six erreurs de formule consignées. Préparation d’un rapport descriptif de conversion par pipeline à période comparable.",
+      "unknowns": "Les volumes, montants et résultats du rapport demeurent internes."
+    },
+    {
+      "topic": "automation",
+      "status": "confirmed_by_evan",
+      "fact": "Le catalogue HTML d’outils destinés aux équipes recense 17 outils avec catégories et recherche. Une documentation de prise en main a été préparée.",
+      "unknowns": "Ce relevé porte sur le catalogue documenté et peut différer de l’inventaire historique des scripts."
+    },
+    {
+      "topic": "louche",
+      "status": "confirmed_by_evan",
+      "fact": "Louche ou Pas analyse des messages, e-mails, captures et QR codes en français. Le bilan décrit une analyse structurée en signaux et une interface de revue du jeu de données.",
+      "unknowns": "Aucun taux de précision indépendant à citer. Rester au niveau des fonctionnalités et de la méthode."
     }
   ]
 }

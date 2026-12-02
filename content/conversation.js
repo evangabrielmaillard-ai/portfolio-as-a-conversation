@@ -25,6 +25,11 @@ const Conversation = (() => {
     ['ai-method','ai','Comment passez-vous du besoin à la réalisation ?','How do you turn an idea into a useful tool?'],
     ['ai-limits','limits','Quelles sont vos limites techniques actuelles ?','Where do your skills stop today?'],
     ['no-automation','limits','Quand déconseillez-vous l’automatisation ?','When do you advise against automation?'],
+    ['catalogue-ai','catalogue-content','Comment avez-vous enrichi 1 200 descriptions avec Claude ?','How did you enrich 1,200 descriptions with Claude?'],
+    ['catalogue-quality','catalogue-content','Que vérifiez-vous dans les descriptions générées ?','What do you check in generated descriptions?'],
+    ['catalogue-ai-detail','catalogue-content','Montrez-moi la fiche sur l’enrichissement avec Claude','Show me the case study on enrichment with Claude'],
+    ['kpi-audit','reporting','Comment avez-vous fiabilisé votre tableau de bord marketing ?','How did you check your marketing dashboard?'],
+    ['prospect-angle','prospection','Pourquoi avez-vous changé d’approche en prospection ?','Why did you change your outreach approach?'],
     ['quote-lines','pipeline','Pourquoi le devis multi-produits posait problème ?','Why were multi-product quotes a problem?'],
     ['quote-detail','pipeline','Présentez le fonctionnement du flux de devis','Show me how the quote flow works'],
     ['quote-human','pipeline','Quelle différence entre commandes, devis et offres ?','How do orders, quotes and sales offers differ?'],
@@ -51,11 +56,11 @@ const Conversation = (() => {
   const catalog=rows.map(([id,topic,fr,en])=>({id,topic,fr,en}));
   const topics=new Set(catalog.map(q=>q.topic));
   const normalize=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  const panelTopics={hermes:'hermes','offer-reliability':'pipeline','web-catalogues':'web','web-leads':'crm',orders:'orders',pipeline:'pipeline',offres:'pipeline',agents:'ai',ai:'ai',veille:'veille',imagegen:'imagegen',louche:'louche',veilleagent:'louche',seo:'seo',matcher:'crm',prospection:'prospection',arbitrages:'limits',failures:'limits',cv:'general',career:'general'};
+  const panelTopics={'catalogue-content':'catalogue-content',hermes:'hermes','offer-reliability':'pipeline','web-catalogues':'web','web-leads':'crm',orders:'orders',pipeline:'pipeline',offres:'pipeline',agents:'ai',ai:'ai',veille:'veille',imagegen:'imagegen',louche:'louche',veilleagent:'louche',seo:'seo',matcher:'crm',prospection:'prospection',arbitrages:'limits',failures:'limits',cv:'general',career:'general'};
   function topicForPanel(panel){return panelTopics[panel] || null;}
   function detectTopic(text,fallback='general') {
     const t=normalize(text);
-    const patterns=[['hermes',/hermes|telegram|harness|harnais|agent ia sur un vps/],['web',/tendex|whiptruck|catalogues? industriels?|catalogue migration|migration des catalogues|catalogue.*cms/],['pipeline',/offres? incompletes?|incomplete quotes?|doublons?.*pipedrive|duplicates?.*pipedrive/],['crm',/formulaires?|wordpress.*pipedrive|form to crm/],['orders',/commandes?|orders?|plus fier|most proud/],['pipeline',/devis|quotes?|offres? commerciales|sales offers/],['louche',/louche|incident|production issue|arnaque|scam/],['imagegen',/images?|visuels?|528/],['veille',/subvention|grants?|veille/],['seo',/seo|merchant|mesure|measurement|trafic/],['prospection',/prospect|lemlist|campagne|campaign/],['prototype',/prototype/],['crm',/crm|pipedrive/],['limits',/limites?|skills stop|competences|pas fonctionne|did not work/],['fit',/poste|recrut|our need|notre besoin|job|role/],['ai',/niveau|level|toi meme|yourself|modeles?|models?|outils?|tools?/]];
+    const patterns=[['catalogue-content',/descriptions?|enrichissement.*claude|enrichment.*claude/],['reporting',/tableau de bord|dashboard|reporting|kpi/],['hermes',/hermes|telegram|harness|harnais|agent ia sur un vps/],['web',/tendex|whiptruck|catalogues? industriels?|catalogue migration|migration des catalogues|catalogue.*cms/],['pipeline',/offres? incompletes?|incomplete quotes?|doublons?.*pipedrive|duplicates?.*pipedrive/],['crm',/formulaires?|wordpress.*pipedrive|form to crm/],['orders',/commandes?|orders?|plus fier|most proud/],['pipeline',/devis|quotes?|offres? commerciales|sales offers/],['louche',/louche|incident|production issue|arnaque|scam/],['imagegen',/images?|visuels?|528/],['veille',/subvention|grants?|veille/],['seo',/seo|merchant|mesure|measurement|trafic/],['prospection',/prospect|lemlist|campagne|campaign/],['prototype',/prototype/],['crm',/crm|pipedrive/],['limits',/limites?|skills stop|competences|pas fonctionne|did not work/],['fit',/poste|recrut|our need|notre besoin|job|role/],['ai',/niveau|level|toi meme|yourself|modeles?|models?|outils?|tools?/]];
     return patterns.find(([,pattern])=>pattern.test(t))?.[0] || fallback;
   }
   function pick({topic='general',asked=[],seen=[],preferred=[],count=3,landing=false}={}) {

@@ -650,6 +650,8 @@ body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;
 <script>
 /* ── COUNTER ── */
 let lastQuestionCount = null;
+// This identifier lives in page memory only. Reloading starts a new visit.
+const audienceVisitId = window.crypto?.randomUUID?.().replace(/-/g, '');
 let counterRequest = 0;
 function renderCounter() {
   const el = document.getElementById('footerCounter');
@@ -949,7 +951,7 @@ const DATA = {
     { name: 'E-commerce étudiant', tag: 'PrestaShop · Etsy', fr: 'Lancement e-commerce pendant les études. PrestaShop + marketplaces (Etsy). Premiers réflexes de vente en ligne.', en: 'E-commerce launched during studies. PrestaShop + Etsy. First online selling instincts.' },
   ],
   career: [
-    { period: '2022 →', role: { fr: 'Traffic Manager', en: 'Traffic Manager' }, company: 'Momentum Group — FIMM / Manuvit', fr: 'Pipeline devis automatisé (Make + GPT, ~20/jour, 10 min → 10 sec). Pipeline SEO actif Make + Claude + WordPress. CRM Pipedrive, prospection Lemlist multi-secteur, scripts Python pour équipes, refontes WordPress + audits Semrush.', en: 'Automated quote pipeline (Make + GPT, ~20/day, 10 min → 10 sec). Live SEO pipeline Make + Claude + WordPress. Pipedrive CRM, multi-sector prospecting, Python scripts for teams.' },
+    { period: '2022 →', role: { fr: 'Traffic Manager', en: 'Traffic Manager' }, company: 'Momentum Group — FIMM / Manuvit', fr: 'Automatisation des devis (Make et GPT), enrichissement catalogue avec Claude et processus éditorial avec validation. CRM Pipedrive, prospection Lemlist multi-secteur, scripts Python pour équipes, refontes WordPress + audits Semrush.', en: 'Quote automation with Make and GPT, catalogue enrichment with Claude and an editorial workflow with review. Pipedrive CRM, multi-sector prospecting, Python scripts for teams.' },
     { period: '2020 – 2022', role: { fr: '1er employé — Marketing & Growth', en: 'First Employee — Marketing & Growth' }, company: 'BonjourCyber', fr: 'Stack construite from scratch : CRM, site Webflow, cold email, Meta / LinkedIn / Google Ads. Cybersécurité B2B, formation anti-phishing.', en: 'Full stack from scratch: CRM, Webflow, cold email, Meta / LinkedIn / Google Ads. B2B cybersecurity, anti-phishing training.' },
     { period: '2018 – 2020', role: { fr: 'Responsable Marketing', en: 'Marketing Manager' }, company: 'IonBench', fr: 'Industrie scientifique (spectrométrie de masse). Marketing B2B international, refonte charte et sites web.', en: 'Scientific industry (mass spectrometry). International B2B marketing, brand and website redesign.' },
     { period: 'Antérieur', role: { fr: 'Chargé Marketing Digital · Chef de Produit', en: 'Digital Marketing · Product Manager' }, company: 'Enodis · CML', fr: 'Début de carrière en marketing digital et gestion de produit e-commerce.', en: 'Early career in digital marketing and e-commerce product management.' },
@@ -1226,10 +1228,10 @@ function buildImageGen() {
 function buildPython() {
   return `<div style="display:flex;flex-direction:column;gap:8px;">
     <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;">${lang==='fr'?'Bibliothèque de scripts Python métier':'Python Business Tools Library'}</div>
-    ${block(lang==='fr'?'Le contexte':'Context', lang==='fr'?'19 scripts Python en production, construits pour des utilisateurs non-techniciens. Architecture commune : interface Tkinter (GUI Windows native), traitement asynchrone, export Excel systématique. Aucune installation requise côté utilisateur final.':'19 Python scripts in production, built for non-technical users. Common architecture: Tkinter GUI (native Windows), async processing, systematic Excel export. No installation required for end users.')}
+    ${block(lang==='fr'?'Le contexte':'Context', lang==='fr'?'Des outils Python conçus pour les équipes, dont un atelier PDF local. Le catalogue interne documente 17 outils. Architecture commune : interface Tkinter (GUI Windows native), traitement asynchrone, export Excel systématique. Aucune installation requise côté utilisateur final.':'Python tools built for teams, including a local PDF utility. The internal catalogue documents 17 tools. Common architecture: Tkinter GUI (native Windows), async processing, systematic Excel export. No installation required for end users.')}
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:4px 0;">
       <div style="background:var(--subtle);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center;">
-        <div style="font-size:20px;font-weight:600;color:var(--text);font-family:var(--font-serif);">19</div>
+        <div style="font-size:20px;font-weight:600;color:var(--text);font-family:var(--font-serif);">17</div>
         <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;">${lang==='fr'?'Scripts actifs':'Active scripts'}</div>
       </div>
       <div style="background:var(--subtle);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center;">
@@ -1458,65 +1460,12 @@ function buildLoucheOuPas() {
 
 
 function buildSEO() {
-  return `<div style="display:flex;flex-direction:column;gap:8px;">
-    <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;">SEO, SEA & Architecture — FIMM / fimm.fr</div>
-    <div style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:2px;">${lang==='fr'?'Refonte WooCommerce (mars 2026) → chute de visibilité organique. Reconstruction complète : audit technique, architecture de contenu, et campagnes SEA pour compenser pendant la reconstruction.':'WooCommerce rebuild (March 2026) → organic visibility drop. Full reconstruction: technical audit, content architecture, and SEA campaigns to compensate during rebuild.'}</div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0;">
-      <div style="background:var(--text);border-radius:10px;padding:12px;text-align:center;">
-        <div style="font-size:22px;font-weight:600;color:var(--bg);font-family:var(--font-serif);">24,5 → 12,1</div>
-        <div style="font-size:10px;color:var(--on-accent-60);margin-top:3px;">${lang==='fr'?'Position moyenne (+12)':'Average position (+12)'}</div>
-      </div>
-      <div style="background:var(--text);border-radius:10px;padding:12px;text-align:center;">
-        <div style="font-size:22px;font-weight:600;color:var(--bg);font-family:var(--font-serif);">1,9% → 5,3%</div>
-        <div style="font-size:10px;color:var(--on-accent-60);margin-top:3px;">${lang==='fr'?'CTR organique (+179%)':'Organic CTR (+179%)'}</div>
-      </div>
-    </div>
-
-    <div style="border-left:2px solid var(--text);padding:3px 0 3px 14px;margin:2px 0;">
-      <div style="font-size:11px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">${lang==='fr'?'SEO technique — audit post-migration':'Technical SEO — post-migration audit'}</div>
-      <div style="font-size:12px;color:var(--muted);line-height:1.7;">→ 1 841 pages en 404, 829 redirections en chaîne, 419 doublons sans canonical identifiés via GSC<br>→ 823 règles de redirection 301 (regex Apache) générées et transmises à l'agence Ikadia<br>→ robots.txt corrigé : blocage de 745 URLs Bitly + 156 PDFs qui gaspillaient le budget crawl<br>→ 54 titres et 96 meta descriptions en doublon corrigés via import WooCommerce<br>→ Cloudflare APO déployé pour les Core Web Vitals</div>
-    </div>
-
-    <div style="border-left:2px solid var(--border);padding:3px 0 3px 14px;margin:2px 0;">
-      <div style="font-size:11px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">${lang==='fr'?'Architecture de contenu — 90 pages':'Content architecture — 90 pages'}</div>
-      <div style="font-size:12px;color:var(--muted);line-height:1.7;">→ 9 silos produits × 3 niveaux hiérarchiques, specs vérifiées en live, format Yoast unifié<br>→ Audit technique 90 URLs (requêtes HEAD) : 63×200, 13 corrections de slugs, 14 pages transmises à l'agence<br>→ Maillage interne 3 axes : vertical, latéral, inter-silos · 10 guides /conseils/ intégrés<br>→ 6 mauvais atterrissages SEMRush corrigés (146 mots clés suivis)</div>
-    </div>
-
-    <div style="border-left:2px solid var(--border);padding:3px 0 3px 14px;margin:2px 0;">
-      <div style="font-size:11px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">${lang==='fr'?'SEO éditorial':'Editorial SEO'}</div>
-      <div style="font-size:12px;color:var(--muted);line-height:1.7;">→ 9 articles produits rédigés sur audit live des fiches (capacités, fabrication, garanties)<br>→ Nouvelles requêtes non-brandées apparues en GSC : diable monte-escalier, marchepied Manuvit, servante FIMM — absentes de l'index avant migration</div>
-    </div>
-
-    <div style="padding:10px 14px;background:var(--text);border-radius:8px;margin:2px 0;">
-      <div style="font-size:11px;font-weight:600;color:var(--on-accent-50);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;">${lang==='fr'?'SEA Google Ads — compte FIMM ALPHA':'SEA Google Ads — FIMM ALPHA account'}</div>
-      <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-size:12px;color:var(--on-accent-90);line-height:1.65;">→ ${lang==='fr'?'6 campagnes Search lancées from scratch, analyse concurrentielle de 10 domaines (Semrush Advertising Toolkit)':'6 Search campaigns launched from scratch, competitive analysis of 10 domains'}</div>
-        <div style="font-size:12px;color:var(--on-accent-90);line-height:1.65;">→ ${lang==='fr'?'Annonces RSA (15 titres + 4 descriptions/campagne), 129 mots clés négatifs structurés':'RSA ads (15 titles + 4 descriptions/campaign), 129 structured negative keywords'}</div>
-        <div style="font-size:12px;color:var(--on-accent-90);line-height:1.65;">→ <span style="font-weight:600;">${lang==='fr'?'30 jours':'30 days'} :</span> 596 clics, 7 539 impressions, CTR 7,91%, CPC moyen 0,83€</div>
-        <div style="font-size:12px;color:var(--on-accent-90);line-height:1.65;">→ <span style="font-weight:600;">13 conversions</span> ${lang==='fr'?'réelles (devis générant du CA), coût par conversion 38,01€ pour 25€/jour de budget':'real conversions (revenue-generating quotes), €38.01 cost per conversion on €25/day budget'}</div>
-      </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:2px 0;">
-      <div style="background:var(--subtle);border:1px solid var(--border);border-radius:8px;padding:9px;text-align:center;">
-        <div style="font-size:18px;font-weight:600;color:var(--text);font-family:var(--font-serif);">90</div>
-        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;">${lang==='fr'?'Pages créées':'Pages created'}</div>
-      </div>
-      <div style="background:var(--subtle);border:1px solid var(--border);border-radius:8px;padding:9px;text-align:center;">
-        <div style="font-size:18px;font-weight:600;color:var(--text);font-family:var(--font-serif);">823</div>
-        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;">${lang==='fr'?'Règles 301':'301 rules'}</div>
-      </div>
-      <div style="background:var(--subtle);border:1px solid var(--border);border-radius:8px;padding:9px;text-align:center;">
-        <div style="font-size:18px;font-weight:600;color:var(--text);font-family:var(--font-serif);">+0,3%</div>
-        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;">${lang==='fr'?'Trafic stabilisé':'Traffic stable'}</div>
-      </div>
-    </div>
-
-    <div style="padding:10px 12px;background:var(--subtle);border-radius:8px;border-left:2px solid var(--border);font-size:12px;color:var(--muted);line-height:1.65;"><span style="color:var(--text);font-weight:500;">${lang==='fr'?'Attribution & tracking':'Attribution & tracking'} :</span> ${lang==='fr'?'écart identifié entre formulaires reçus et conversions GA4 ↔ Google Ads — spécifications transmises pour intégration CF7 UTM Tracker (utm_source/medium/campaign, gclid) dans Contact Form 7 + CFDB7.':'gap identified between received forms and GA4 ↔ Google Ads conversions — specifications delivered for CF7 UTM Tracker integration in Contact Form 7 + CFDB7.'}</div>
-
-    <div style="padding:10px 12px;background:var(--subtle);border-radius:8px;border-left:2px solid var(--border);font-size:12px;color:var(--muted);line-height:1.65;"><span style="color:var(--text);font-weight:500;">Stack :</span> WordPress/WooCommerce, Yoast SEO, WP Rocket, Cloudflare APO, GSC, GA4, Google Ads, Semrush (SEO + Advertising Toolkit), Keyword Planner, Contact Form 7, CFDB7, Pipedrive.</div>
-  </div>`;
+  return block(lang==='fr'?'Mesurer après une migration':'Measurement after migration',
+    lang==='fr'?'J’ai croisé Search Console, GA4, Semrush et les demandes de devis. La perte de mesure liée au consentement a été estimée à environ 30 %. Je traite cette estimation séparément des variations de trafic.':'I compared Search Console, GA4, Semrush and quote requests. Consent-related measurement loss was estimated at around 30%. I treat that estimate separately from changes in traffic.')
+  + block(lang==='fr'?'Structurer le catalogue':'Catalogue structure',
+    lang==='fr'?'J’ai travaillé sur 90 pages réparties sur neuf silos, avec dix guides intégrés. Les libellés de catégories ont été revus à partir des recherches B2B observées et déployés en novembre 2026.':'I worked on 90 pages across nine topic groups, with ten guides integrated. Category labels were revised using observed B2B searches and deployed in November 2026.')
+  + block(lang==='fr'?'Acquisition et limites':'Acquisition and limits',
+    lang==='fr'?'J’ai structuré les campagnes Google Ads par famille et corrigé le ciblage géographique. Le bilan ne permet pas de chiffrer l’effet de ces travaux sur le trafic ou les conversions.':'I structured Google Ads campaigns by product family and corrected geographic targeting. The recap does not quantify the impact on traffic or conversions.');
 }
 
 function buildVeille() {
@@ -1553,6 +1502,7 @@ function buildStockFTP() {
 
 /* ── PANELS REGISTRY ── */
 const PANELS = {
+  'catalogue-content': { label:PORTFOLIO_CASES['catalogue-content'].title, icon:'↗', sub:{fr:'Claude · WooCommerce · audit qualité',en:'Claude · WooCommerce · quality audit'}, build:()=>buildCase('catalogue-content') },
   hermes: { label:PORTFOLIO_CASES.hermes.title, icon:'↗', sub:{fr:'VPS · Telegram · reprise',en:'VPS · Telegram · recovery'}, build:()=>buildCase('hermes') },
   'offer-reliability': { label:PORTFOLIO_CASES['offer-reliability'].title, icon:'↗', sub:{fr:'Make · Pipedrive',en:'Make · Pipedrive'}, build:()=>buildCase('offer-reliability') },
   'web-catalogues': { label:PORTFOLIO_CASES['web-catalogues'].title, icon:'↗', sub:{fr:'CMS · migration · passation',en:'CMS · migration · handover'}, build:()=>buildCase('web-catalogues') },
@@ -1567,17 +1517,17 @@ const PANELS = {
   easter:      { icon:'✦',  label:{fr:'Easter egg',en:'Easter egg'}, sub:{fr:'Signal faible',en:'Weak signal'}, build:buildEaster },
   built:       { icon:'⚙️', label:{fr:'Comment ce site a été fait',en:'How this site was built'}, sub:{fr:'Une soirée + une matinée',en:'One evening + one morning'}, build:buildBuilt },
   prospection: { icon:'📊', label:{fr:'Prospection B2B',en:'B2B Prospecting'}, sub:{fr:'4 191 contacts · 43.5%',en:'4,191 contacts · 43.5%'}, build:buildProspection },
-  pipeline:    { icon:'⚡', label:{fr:'Pipeline de devis',en:'Quote pipeline'}, sub:{fr:'10 min → 10 sec',en:'10 min → 10 sec'}, build:buildPipeline },
+  pipeline:    { icon:'⚡', label:{fr:'Pipeline de devis',en:'Quote pipeline'}, sub:{fr:'Extraction PDF · lignes produit',en:'PDF extraction · line items'}, build:buildPipeline },
   carnetto:    { icon:'🚗', label:{fr:'Carnetto',en:'Carnetto'}, sub:{fr:'~100 licences · Lovable Platine',en:'~100 licenses · Lovable Platinum'}, build:buildCarnettoPanel },
   ai:          { icon:'🧠', label:{fr:'Mon point de vue IA',en:'My take on AI'}, sub:{fr:'Humain augmenté',en:'Augmented human'}, build:buildAI },
   imagegen:    { icon:'🖼️', label:{fr:'Générateur d\'images IA',en:'AI Image Generator'}, sub:{fr:'176 refs · 21h économisées',en:'176 refs · 21h saved'}, build:buildImageGen },
-  python:      { icon:'🐍', label:{fr:'Scripts Python métier',en:'Python Business Tools'}, sub:{fr:'19 outils · GUI native',en:'19 tools · native GUI'}, build:buildPython },
+  python:      { icon:'🐍', label:{fr:'Scripts Python métier',en:'Python Business Tools'}, sub:{fr:'Interfaces métier · catalogue',en:'Business tools · catalogue'}, build:buildPython },
   make:        { icon:'⚙️', label:{fr:'Automatisations Make',en:'Make Automations'}, sub:{fr:'5 scénarios · 600+ exec.',en:'5 scenarios · 600+ exec.'}, build:buildMake },
-  seo:         { icon:'📈', label:{fr:'SEO, SEA & Architecture FIMM',en:'SEO, SEA & Architecture FIMM'}, sub:{fr:'+12 positions · CTR +179% · 13 conversions Ads',en:'+12 positions · CTR +179% · 13 Ads conversions'}, build:buildSEO },
+  seo:         { icon:'📈', label:{fr:'SEO, SEA & Architecture FIMM',en:'SEO, SEA & Architecture FIMM'}, sub:{fr:'Migration · contenu · mesure',en:'Migration · content · measurement'}, build:buildSEO },
   veille:      { icon:'🔍', label:{fr:'Agent Veille — Aides & Subventions',en:'Watch Agent — Grants'}, sub:{fr:'Manuvit · Carsat · Recommandations actionnables',en:'Manuvit · Carsat · Actionable recs'}, build:buildVeille },
   stockftp:    { icon:'📦', label:{fr:'Pipeline Stock → FTP',en:'Stock Pipeline → FTP'}, sub:{fr:'Make · 2×/jour · Alertes Slack','en':'Make · 2×/day · Slack alerts'}, build:buildStockFTP },
   pricing:     { icon:'🏷️', label:{fr:'Veille tarifaire concurrentielle',en:'Competitive price monitoring'}, sub:{fr:'Anti-bot · 3 niveaux · 0 prix inventé',en:'Anti-bot · 3 tiers · 0 invented price'}, build:buildPricing },
-  dropit:      { icon:'📋', label:{fr:'Fiches produit B2B — Drop\'it',en:'B2B Product Sheets — Drop\'it'}, sub:{fr:'372/421 créées · 0 doublon · RPA',en:'372/421 created · 0 duplicate · RPA'}, build:buildDropit },
+  dropit:      { icon:'📋', label:{fr:'Fiches produit B2B — Drop\'it',en:'B2B Product Sheets — Drop\'it'}, sub:{fr:'Saisie automatisée · passation',en:'Automated entry · handover'}, build:buildDropit },
   offres:      { icon:'🤖', label:{fr:'Agent IA — Offres commerciales',en:'AI Agent — Quote processing'}, sub:{fr:'Email → CRM · 272 offres · 0 saisies',en:'Email → CRM · 272 quotes · 0 entries'}, build:buildOffres },
   agents:      { icon:'🧩', label:{fr:'Architecture agents IA',en:'AI Agent Architecture'}, sub:{fr:'IA = décision · Make = exécution',en:'AI = decision · Make = execution'}, build:buildAgents },
   matcher:     { icon:'🔗', label:{fr:'Matcher Pipedrive × Lemlist',en:'Pipedrive × Lemlist Matcher'}, sub:{fr:'Attribution marketing · 0 clé commune',en:'Marketing attribution · 0 shared key'}, build:buildMatcher },
@@ -1699,49 +1649,12 @@ function buildPricing() {
 }
 
 function buildDropit() {
-  return `<div style="display:flex;flex-direction:column;gap:8px;">
-    <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;">${lang==='fr'?'Création automatisée de fiches produit B2B — Drop\'it / Bruneau':'Automated B2B product sheet creation — Drop\'it / Bruneau'}</div>
-    <div style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:2px;">${lang==='fr'?'421 références à créer sur une plateforme distributeur sans API ni import de masse — chaque fiche nécessitait une saisie manuelle via un formulaire multilingue à 4 niveaux de classification.':'421 references to create on a distributor platform with no API or bulk import — each sheet required manual entry through a multilingual 4-level classification form.'}</div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:2px 0;">
-      <div style="background:var(--text);border-radius:8px;padding:10px;text-align:center;">
-        <div style="font-size:20px;font-weight:600;color:var(--bg);font-family:var(--font-serif);">372/421</div>
-        <div style="font-size:10px;color:var(--on-accent-60);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;">${lang==='fr'?'Fiches créées (88%)':'Sheets created (88%)'}</div>
-      </div>
-      <div style="background:var(--subtle);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center;">
-        <div style="font-size:20px;font-weight:600;color:var(--text);font-family:var(--font-serif);">~300</div>
-        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;">${lang==='fr'?'Anomalies corrigées':'Anomalies fixed'}</div>
-      </div>
-      <div style="background:var(--text);border-radius:8px;padding:10px;text-align:center;">
-        <div style="font-size:20px;font-weight:600;color:var(--bg);font-family:var(--font-serif);">0</div>
-        <div style="font-size:10px;color:var(--on-accent-60);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;">${lang==='fr'?'Doublon créé':'Duplicate created'}</div>
-      </div>
-    </div>
-
-    <div style="border-left:2px solid var(--text);padding:3px 0 3px 14px;margin:2px 0;">
-      <div style="font-size:11px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">${lang==='fr'?'Le vrai problème : pas d\'API':'The real problem: no API'}</div>
-      <div style="font-size:12px;color:var(--muted);line-height:1.7;">${lang==='fr'?'Rétro-ingénierie du formulaire Drop\'it via automatisation navigateur (Playwright) : modales dynamiques, arbre de classification à 4 niveaux, upload de fichiers — aucun de ces comportements n\'était documenté.':'Reverse-engineering the Drop\'it form via browser automation (Playwright): dynamic modals, 4-level classification tree, file uploads — none of it documented.'}</div>
-    </div>
-
-    <div style="padding:10px 14px;background:var(--text);border-radius:8px;margin:2px 0;">
-      <div style="font-size:11px;font-weight:600;color:var(--on-accent-50);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;">${lang==='fr'?'Pipeline construit':'Pipeline built'}</div>
-      <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-size:12px;color:var(--on-accent-90);line-height:1.65;">→ ${lang==='fr'?'Lecture et normalisation des données Excel fournisseur':'Reading and normalizing supplier Excel data'}</div>
-        <div style="font-size:12px;color:var(--on-accent-90);line-height:1.65;">→ ${lang==='fr'?'Remplissage automatisé du formulaire, détection fiable de succès/échec':'Automated form filling, reliable success/failure detection'}</div>
-        <div style="font-size:12px;color:var(--on-accent-90);line-height:1.65;">→ ${lang==='fr'?'Reprise sur incident par checkpoint — aucune tentative en double, aucune donnée corrompue':'Checkpoint-based incident recovery — no duplicate attempts, no corrupted data'}</div>
-        <div style="font-size:12px;color:var(--on-accent-90);line-height:1.65;">→ ${lang==='fr'?'Logs structurés + rapports de suivi générés automatiquement':'Structured logs + automatically generated tracking reports'}</div>
-      </div>
-    </div>
-
-    <div style="border-left:2px solid var(--border);padding:3px 0 3px 14px;margin:2px 0;">
-      <div style="font-size:11px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">${lang==='fr'?'Fiabilisation des données':'Data reliability'}</div>
-      <div style="font-size:12px;color:var(--muted);line-height:1.7;">${lang==='fr'?'Audit systématique des champs à choix contraint (classification produit, codes douaniers, pays, marques) contre le référentiel réel de la plateforme. Arbitrage des cas ambigus, correction ciblée sans jamais bloquer l\'ensemble du lot.':'Systematic audit of constrained-choice fields (product classification, customs codes, countries, brands) against the platform\'s real reference data. Ambiguous case arbitration, targeted correction without ever blocking the whole batch.'}</div>
-    </div>
-
-    <div style="padding:10px 12px;background:var(--subtle);border-radius:8px;border-left:2px solid var(--border);font-size:12px;color:var(--muted);line-height:1.65;"><span style="color:var(--text);font-weight:500;">${lang==='fr'?'Passation à un non-technique':'Handover to a non-technical user'} :</span> ${lang==='fr'?'interface graphique de pilotage à distance (connexion, envoi de fichiers, lancement, récupération des rapports) + documentation utilisateur complète. L\'outil devient autonome, sans dépendre de moi pour tourner.':'remote-control graphical interface (login, file upload, launch, report retrieval) + full user documentation. The tool becomes autonomous, no longer dependent on me to run.'}</div>
-
-    <div style="padding:10px 12px;background:var(--subtle);border-radius:8px;border-left:2px solid var(--border);font-size:12px;color:var(--muted);line-height:1.65;"><span style="color:var(--text);font-weight:500;">${lang==='fr'?'Ce que ça démontre':'What this shows'} :</span> ${lang==='fr'?'piloter un projet technique en environnement incertain — données imparfaites, plateforme tierce non documentée — sans jamais transiger sur la fiabilité. 0 doublon malgré plusieurs itérations en conditions réelles n\'est pas un hasard, c\'est une discipline.':'leading a technical project in an uncertain environment — imperfect data, undocumented third-party platform — without ever compromising on reliability. 0 duplicates despite several real-world iterations isn\'t luck, it\'s discipline.'}</div>
-  </div>`;
+  return block(lang==='fr'?'Le besoin':'The need',
+    lang==='fr'?'Automatiser une saisie répétitive de fiches produit sur une plateforme tierce, avec un périmètre d’environ 422 fiches dans le bilan.':'Automate repetitive product entry on a third-party platform, with approximately 422 records in scope in the recap.')
+  + block(lang==='fr'?'Le fonctionnement':'How it works',
+    lang==='fr'?'Le flux normalise les données, remplit le formulaire, consigne le résultat et reprend après interruption. La documentation de passation décrit les contrôles à effectuer.':'The flow normalises data, submits the form, records the outcome and resumes after interruptions. Handover documentation describes the checks to perform.')
+  + block(lang==='fr'?'Le périmètre':'Scope',
+    lang==='fr'?'Le nombre final de fiches publiées reste à confirmer.':'The final number of published entries remains unconfirmed.');
 }
 
 /* ── VISITED NAV ── */
@@ -1961,7 +1874,7 @@ function buildPlan90() {
         <div style="font-size:12px;color:var(--on-accent-90);line-height:1.65;">${lang==='fr'?'Système plus robuste, automatisations utiles, meilleure conversion et moins de tâches manuelles. Les outils servent la stratégie — pas l\'inverse.':'More robust systems, useful automation, better conversion and fewer manual tasks. Tools serve strategy — not the other way around.'}</div>
       </div>
     </div>
-    ${block(lang==='fr'?'Ce que ça donne en pratique':'What this looks like in practice', lang==='fr'?'Chez Momentum : pipeline devis 10min→10sec en 3 semaines. Prospection 4 191 contacts structurée en 2 mois. SEO pipeline Make+Claude+WordPress déployé en 1 mois. Aucun de ces projets n\'existait avant l\'audit initial.':'At Momentum: quote pipeline 10min→10sec in 3 weeks. 4,191-contact prospecting structured in 2 months. Make+Claude+WordPress SEO pipeline deployed in 1 month. None of these existed before the initial audit.')}
+    ${block(lang==='fr'?'Ce que ça donne en pratique':'What this looks like in practice', lang==='fr'?'Par exemple, j’ai piloté la fiabilisation des offres dans Pipedrive, la préparation de contenus par famille produit et la mise en place de contrôles avant publication.':'For example, I guided improvements to quote reliability in Pipedrive, prepared content by product family and introduced checks before publication.')}
   </div>`;
 }
 
@@ -1991,7 +1904,7 @@ async function send() {
     const res = await fetch('/api/chat', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({messages:history.slice(-10)}),
+      body:JSON.stringify({messages:history.slice(-10), visitId:audienceVisitId}),
     });
     if (epoch !== conversationEpoch) return;
     removeTyping();
@@ -2055,6 +1968,14 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // Charger le compteur — appel initial
   loadCounter();
+  if (audienceVisitId) {
+    fetch('/api/audience-visit', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({visitId:audienceVisitId}),
+      keepalive:true,
+    }).catch(() => {});
+  }
   initChips();
 
   // Titre d'onglet dynamique

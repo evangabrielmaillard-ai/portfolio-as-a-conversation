@@ -6,6 +6,7 @@ const conversation = require('../content/conversation.js');
 const SYSTEM_PROMPT = fs.readFileSync(path.join(__dirname, '../prompts/system-prompt.txt'), 'utf8') + '\nCAS DOCUMENTÉS\n' + JSON.stringify(cases) + '\nCONTEXTE PROFESSIONNEL\n' + JSON.stringify(professionalContext) + '\nQUESTIONS DE RELANCE AUTORISÉES\n' + JSON.stringify(conversation.catalog.map(({id,topic,fr,en})=>({id,topic,fr,en})));
 
 const questionCounter = require('../lib/question-counter');
+const {isVisitId, isPortfolioOrigin, recordAudience} = require('../lib/audience');
 
 const rateLimit = new Map();
 function checkRateLimit(ip) {
@@ -30,7 +31,7 @@ module.exports = async function handler(req, res) {
   const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket?.remoteAddress || 'unknown';
   if (!checkRateLimit(ip)) return res.status(429).json({ error: 'Rate limit atteint. Réessayez dans une heure.' });
 
-  const { messages } = req.body || {};
+  const { messages, visitId } = req.body || {};
   if (!messages || !Array.isArray(messages)) return res.status(400).json({ error: 'Payload invalide.' });
   if (messages.length === 0 || messages.length > 20) return res.status(400).json({ error: 'Payload invalide.' });
   for (const msg of messages) {
@@ -59,7 +60,10 @@ module.exports = async function handler(req, res) {
 
     if (!response.ok) { console.error('[chat] Erreur Anthropic', response.status, data?.error?.type); return res.status(502).json({ error: 'Erreur de service. Réessayez.' }); }
 
-    const questionCount = await questionCounter('incr');
+    const audience = isVisitId(visitId) && isPortfolioOrigin(req.headers.origin)
+      ? recordAudience(visitId, true).catch(() => console.error('[audience] Chat recording unavailable'))
+      : undefined;
+    const [questionCount] = await Promise.all([questionCounter('incr'), audience]);
     return res.status(200).json({ ...data, questionCount });
 
   } catch (error) {

@@ -64,12 +64,12 @@ const PORTFOLIO_CASES = {
       "en": "PDF → AI extraction → normalisation → product iteration → aggregation → Pipedrive deal. Make orchestrates processing; atypical requests require human review."
     },
     "results": {
-      "fr": "Ordre de grandeur déclaré : environ 10 minutes de saisie ramenées à 10 secondes de traitement par devis. Ce temps technique ne comprend pas toute la validation humaine ; période et échantillon de mesure à préciser.",
-      "en": "Reported order of magnitude: roughly 10 minutes of data entry reduced to 10 seconds of processing per quote. Processing time does not include all human review; measurement period and sample remain to be specified."
+      "fr": "Les produits sont traités ligne par ligne avant agrégation dans l’affaire. Le correctif prenait aussi en compte les pièces jointes dont l’extension PDF est en majuscules.",
+      "en": "Products are processed one line at a time before being aggregated into the deal. The fix also accounted for attachments with uppercase PDF extensions."
     },
     "limits": {
-      "fr": "Incident : un module ne traitait qu’un produit. Correction par un itérateur avant agrégation. Autre cas rencontré : extensions .PDF en majuscules. La lecture reste dépendante de la qualité du document.",
-      "en": "Incident: a module processed only one product. Fixed with an iterator before aggregation. Another edge case involved uppercase .PDF extensions. Extraction still depends on document quality."
+      "fr": "Le temps gagné par devis et les volumes traités ne sont pas établis dans le bilan. Plusieurs améliorations ont été cadrées et leur déploiement reste à confirmer.",
+      "en": "Time saved per quote and processed volumes are not established in the recap. Several improvements were scoped and their deployment is unconfirmed."
     },
     "lesson": {
       "fr": "Tester les documents réels, les variantes de fichiers et les devis multi-produits avant de conclure à la fiabilité du flux.",
@@ -118,8 +118,8 @@ const PORTFOLIO_CASES = {
       "en": "Reported batch: 176 references × 3 environments, or 528 generated images. About 21 hours saved for about $200: reported estimates for this batch, not monthly savings."
     },
     "limits": {
-      "fr": "Environ une image sur six est rejetée. Les images générées ne sont donc pas toutes utilisables ; vérifier la fidélité au produit avant publication.",
-      "en": "Roughly one image in six is rejected. Generated images are not all usable; check product fidelity before publication."
+      "fr": "Environ une image sur six est rejetée. Les images générées ne sont donc pas toutes utilisables ; vérifier la fidélité au produit avant publication. La mise en production du pipeline reste à confirmer.",
+      "en": "Roughly one image in six is rejected. Generated images are not all usable; check product fidelity before publication. Production deployment is unconfirmed."
     },
     "lesson": {
       "fr": "Inclure le tri et les rejets dans l’évaluation du gain, plutôt que compter uniquement les images générées.",
@@ -432,6 +432,50 @@ const PORTFOLIO_CASES = {
         "Notification and confirmation",
         "CRM note"
       ]
+    }
+  },
+  "catalogue-content": {
+    "title": {
+      "fr": "Enrichir un catalogue produit avec Claude",
+      "en": "Enriching a product catalogue with Claude"
+    },
+    "problem": {
+      "fr": "Enrichir des descriptions WooCommerce en lot, avec un contrôle éditorial sur les résultats.",
+      "en": "Enrich WooCommerce descriptions in batches with an editorial quality check."
+    },
+    "contribution": {
+      "fr": "J’ai cadré l’enrichissement des descriptions et le contrôle de leur qualité. Je me suis appuyé sur Claude pour préparer et traiter le contenu.",
+      "en": "I scoped the description enrichment and the quality review. I used Claude to prepare and process the content."
+    },
+    "architecture": {
+      "fr": "Un outil Python avec interface HTML transmet les données produit à l’API Claude. L’audit de sortie vérifie notamment le format HTML, les métadonnées et les mots-clés.",
+      "en": "A Python tool with an HTML interface sends product data to the Claude API. The output audit checks HTML formatting, metadata and keywords."
+    },
+    "results": {
+      "fr": "Environ 1 200 descriptions enrichies d’après le bilan du projet. L’audit a relevé des sorties en texte brut, des métadonnées trop longues et des mots-clés manquants.",
+      "en": "About 1,200 descriptions enriched according to the project recap. The audit flagged plain-text output, overlong metadata and missing keywords."
+    },
+    "limits": {
+      "fr": "Le volume traité ne mesure pas un gain de trafic ou de conversion.",
+      "en": "The volume processed does not measure a gain in traffic or conversion."
+    },
+    "steps": {
+      "fr": [
+        "Données produit",
+        "Enrichissement avec Claude",
+        "Audit des sorties",
+        "Corrections ciblées"
+      ],
+      "en": [
+        "Product data",
+        "Enrichment with Claude",
+        "Output audit",
+        "Targeted corrections"
+      ]
+    },
+    "discussion": {
+      "fr": "Quels défauts de contenu vous feraient bloquer un lot avant publication ?",
+      "en": "Which content defects would make you stop a batch before publishing?"
     }
   }
 };
