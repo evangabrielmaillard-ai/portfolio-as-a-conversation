@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatisation CRM avec Make et Pipedrive | Evan Maillard</title>
+  <meta name="description" content="Comment j’ai automatisé l’intégration des commandes et fiabilisé les offres dans Pipedrive avec Make : routage, lignes produit, doublons et reprises.">
+  <link rel="canonical" href="https://www.evangabrielmaillard.com/automatisation-crm-make-pipedrive">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Automatisation CRM avec Make et Pipedrive | Evan Maillard">
+  <meta property="og:description" content="De la boîte mail au CRM : automatisation des commandes, reprise des offres incomplètes et prévention des doublons.">
+  <meta property="og:url" content="https://www.evangabrielmaillard.com/automatisation-crm-make-pipedrive">
+  <link rel="stylesheet" href="/assets/case-study.css">
+  <script defer src="/assets/audience.js"></script>
+</head>
+<body>
+  <header><a href="/">Evan Maillard</a><a href="/#inputZone">Interroger le portfolio</a></header>
+  <main>
+    <article>
+      <h1>Automatisation CRM avec Make et Pipedrive</h1>
+      <p class="lead">Je travaille sur des flux qui relient la boîte mail, le CRM et les équipes commerciales. Voici deux cas distincts : l’intégration des commandes et la reprise des offres incomplètes.</p>
+
+      <h2>De la boîte mail au devis client</h2>
+      <p>Les commandes arrivent dans une boîte mail commune. Make les répartit par secteur et les intègre au CRM sans ressaisie manuelle sur cette étape. Le flux distingue les produits standard des produits spéciaux qui demandent un ajustement. Le devis est ensuite généré depuis un modèle du CRM puis renvoyé au client.</p>
+      <p>Le point à cadrer est la frontière entre le traitement standard et les exceptions. L’autonomie de l’intégration CRM ne suffit pas à décrire le traitement de chaque produit spécial.</p>
+
+      <h2>Reprendre une offre sans créer de doublon</h2>
+      <p>Sur le flux d’offres, une affaire pouvait contenir le PDF d’origine tout en restant incomplète dans Pipedrive. Relancer le scénario entier risquait de créer une seconde affaire ou de dupliquer une ligne déjà intégrée.</p>
+      <p>Le flux vérifie désormais le numéro d’offre avant la création et identifie chaque ligne séparément. La reprise a été vérifiée sur des offres historiques. Un rejeu a confirmé qu’une même ligne n’était pas ajoutée deux fois. Quand le PDF et l’affaire se contredisent, je fais confirmer la version de référence avant de corriger les données.</p>
+
+      <h2>Ajuster le contrôle au rythme du flux</h2>
+      <p>J’ai ramené le contrôle des offres incomplètes de toutes les trente minutes à toutes les six heures. L’intégration tournait déjà toutes les heures. Un contrôle plus fréquent aurait consommé des crédits sans répondre à un besoin opérationnel identifié.</p>
+      <aside class="takeaway"><p>Je mesurerais la suite avec le nombre d’offres incomplètes, la fréquence des reprises et le temps de saisie réellement évité. Le bilan ne chiffre pas ces gains.</p></aside>
+
+      <div class="case-actions"><a class="chat-link" href="/#inputZone">Poser une question sur mon travail</a><a href="/moteur-ia-louche-ou-pas">Voir comment j’évalue un moteur IA</a></div>
+    </article>
+  </main>
+  <footer><nav aria-label="Autres études de cas"><a href="/">Portfolio conversationnel</a><a href="/seo-b2b-migration-woocommerce">SEO B2B après migration</a></nav></footer>
+</body>
+</html>

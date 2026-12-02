@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moteur IA de Louche ou Pas : verdict et tests | Evan Maillard</title>
+  <meta name="description" content="Comment le moteur de Louche ou Pas analyse un message suspect, combine Gemini et des règles, puis évalue les changements sur des cas relus.">
+  <link rel="canonical" href="https://www.evangabrielmaillard.com/moteur-ia-louche-ou-pas">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Moteur IA de Louche ou Pas : verdict et tests | Evan Maillard">
+  <meta property="og:description" content="Détection d’arnaques, contrôle des liens, cas relus et évaluation des changements de modèle.">
+  <meta property="og:url" content="https://www.evangabrielmaillard.com/moteur-ia-louche-ou-pas">
+  <link rel="stylesheet" href="/assets/case-study.css">
+  <script defer src="/assets/audience.js"></script>
+</head>
+<body>
+  <header><a href="/">Evan Maillard</a><a href="/#inputZone">Interroger le portfolio</a></header>
+  <main>
+    <article>
+      <h1>Concevoir et évaluer le moteur IA de Louche ou Pas</h1>
+      <p class="lead">J’ai fondé Louche ou Pas pour aider à décider quoi faire face à un message suspect. Je pilote le produit et les itérations du moteur avec l’aide d’assistants IA.</p>
+
+      <h2>Du message suspect au verdict</h2>
+      <p>Gemini lit le message et relève les signaux utiles. Le moteur contrôle ensuite les liens et applique ses propres règles pour établir un niveau de risque. Des cas déjà relus peuvent éclairer la décision. Par exemple, un texte connu comme légitime peut devenir suspect quand le lien mène ailleurs.</p>
+      <p>Cette séparation permet d’intervenir sur une règle et d’en observer l’effet sans changer la lecture du modèle. Elle rend aussi le résultat plus facile à expliquer à l’utilisateur.</p>
+
+      <h2>Ce qu’un changement de modèle a révélé</h2>
+      <p>Le passage à une nouvelle génération de Gemini a mis en évidence des messages frauduleux sur lesquels le moteur se montrait trop rassurant. Les correctifs ont porté sur la consigne d’extraction et les règles de décision. Le banc de comparaison confronte différents modèles aux mêmes cas relus. Le rejeu réutilise les réponses enregistrées pour isoler l’effet d’un changement de règle.</p>
+      <p>Ces essais orientent les corrections. Pour mesurer la qualité au-delà du jeu de développement, je suivrais séparément les faux rassurants et les fausses alertes sur des cas mis de côté pour l’évaluation.</p>
+
+      <h2>Répondre quand l’information manque</h2>
+      <p>Une capture peut montrer un bouton sans sa destination. Le moteur explique ce qu’il voit et indique ce qu’il faudrait encore vérifier. Pour un QR code, la destination est lue sans être ouverte. Un verdict de risque faible laisse toujours une part d’incertitude.</p>
+      <p>Le projet propose aussi des épisodes de sensibilisation. On y prend une décision, puis on voit ce qu’elle change avant de passer à la suite.</p>
+
+      <div class="case-actions"><a class="chat-link" href="/#inputZone">Poser une question sur mon travail</a><a href="https://louche-ou-pas.fr/comparatif-chatgpt-gemini">Lire la présentation publique du moteur</a></div>
+    </article>
+  </main>
+  <footer><nav aria-label="Autres études de cas"><a href="/automatisation-crm-make-pipedrive">Automatisation CRM avec Make et Pipedrive</a><a href="/seo-b2b-migration-woocommerce">SEO B2B après migration</a></nav></footer>
+</body>
+</html>

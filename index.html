@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evan Maillard — Digital Systems, Automation & AI</title>
-<meta name="description" content="Du problème métier aux automatisations et systèmes d’IA : découvrez les réalisations, les choix et les limites d’Evan Maillard, Traffic Manager.">
-<meta property="og:title" content="Evan Maillard — Digital Systems, Automation & AI">
-<meta property="og:description" content="Je construis des systèmes qui tournent : acquisition, CRM, automation, IA.">
+<title>Evan Maillard | IA appliquée, automatisation CRM et SEO B2B</title>
+<meta name="description" content="Portfolio d’Evan Maillard, Traffic Manager. Études de cas sur l’automatisation CRM avec Make et Pipedrive, le moteur IA de Louche ou Pas et le SEO B2B.">
+<meta property="og:title" content="Evan Maillard | IA appliquée, automatisation CRM et SEO B2B">
+<meta property="og:description" content="Mes réalisations en automatisation CRM, conception de moteurs IA et SEO B2B.">
 <meta property="og:image" content="https://www.evangabrielmaillard.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.evangabrielmaillard.com">
+<meta property="og:url" content="https://www.evangabrielmaillard.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Evan Maillard — Digital Systems, Automation & AI">
-<meta name="twitter:description" content="Je construis des systèmes qui tournent : acquisition, CRM, automation, IA.">
+<meta name="twitter:title" content="Evan Maillard | IA appliquée, automatisation CRM et SEO B2B">
+<meta name="twitter:description" content="Mes réalisations en automatisation CRM, conception de moteurs IA et SEO B2B.">
 <meta name="twitter:image" content="https://www.evangabrielmaillard.com/og.png">
-<link rel="canonical" href="https://www.evangabrielmaillard.com">
+<link rel="canonical" href="https://www.evangabrielmaillard.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318171A'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='32' fill='%23F8F7F4' text-anchor='middle'%3EEM%3C/text%3E%3C/svg%3E">
 <!--
   👋 Tu inspectes le code source.
@@ -36,10 +36,10 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Evan Maillard",
-  "url": "https://www.evangabrielmaillard.com",
+  "url": "https://www.evangabrielmaillard.com/",
   "jobTitle": "Traffic Manager",
   "sameAs": ["https://www.linkedin.com/in/evan-gabriel-maillard/"],
-  "knowsAbout": ["Automation", "CRM", "SEO", "AI", "Make", "Python", "Pipedrive"]
+  "knowsAbout": ["IA appliquée", "Automatisation CRM", "SEO B2B", "Make", "Pipedrive", "WooCommerce"]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -477,6 +477,10 @@ body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;
 .app:not(.chat-active) { width:100%; flex-shrink:0; padding-top:68px; }
 .site-footer { margin-top:auto; width:100%; padding:20px 16px 16px; gap:5px; }
 .site-footer.chat-active { display:flex; position:fixed; bottom:0; left:0; height:44px; padding:5px 12px; background:var(--bg); z-index:31; }
+.project-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 16px; margin-bottom:5px; font-size:12px; }
+.project-nav a { color:var(--text); text-underline-offset:.2em; }
+.project-nav a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.site-footer.chat-active .project-nav { display:none; }
 .input-zone:not(.centered) { bottom:44px; }
 @media(min-height:850px) and (min-width:700px) { .app:not(.chat-active) { padding-top:82px; } }
 @media(min-width:700px) and (max-height:800px) {
@@ -526,7 +530,7 @@ body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;
     <p class="landing-eyebrow" id="eyebrow">Portfolio interactif</p>
     <h1 class="landing-name"><span class="word-evan">Evan</span><br><em class="word-maillard">Maillard</em></h1>
     <p class="landing-title" data-fr="J’utilise l’IA pour concevoir des outils et automatiser des processus métier." data-en="I use AI to design tools and automate business processes.">J’utilise l’IA pour concevoir des outils et automatiser des processus métier.</p>
-    <p class="profile-scope" data-fr="Traffic Manager · Digital, IA & automatisation" data-en="Traffic Manager · Digital, AI & automation">Traffic Manager · Digital, IA & automatisation</p>
+    <p class="profile-scope" data-fr="Traffic Manager · IA appliquée, automatisation CRM et SEO B2B" data-en="Traffic Manager · Applied AI, CRM automation and B2B SEO">Traffic Manager · IA appliquée, automatisation CRM et SEO B2B</p>
 <p class="profile-story" data-fr="Explorez mes réalisations, ma méthode et mes limites à travers une conversation." data-en="Explore my work, approach and limitations through a conversation.">Explorez mes réalisations, ma méthode et mes limites à travers une conversation.</p>
 
     <p class="landing-tagline" id="tagline" style="opacity:0;animation:fadeUp 0.5s ease 0.9s both;"><span class="tagline-cursor"></span></p>
@@ -611,6 +615,11 @@ body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;
 </div>
 
   <footer class="site-footer">
+    <nav class="project-nav" aria-label="Études de cas">
+      <a href="/automatisation-crm-make-pipedrive" data-fr="Automatisation CRM" data-en="CRM automation (French)">Automatisation CRM</a>
+      <a href="/moteur-ia-louche-ou-pas" data-fr="Moteur IA de Louche ou Pas" data-en="Louche ou Pas AI engine (French)">Moteur IA de Louche ou Pas</a>
+      <a href="/seo-b2b-migration-woocommerce" data-fr="SEO B2B après migration" data-en="B2B SEO after migration (French)">SEO B2B après migration</a>
+    </nav>
     <div class="footer-updated" id="footerUpdated">Dernière mise à jour du portfolio</div>
     <div class="footer-counter" id="footerCounter"></div>
   </footer>
@@ -645,13 +654,12 @@ body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;
   </div>
 </div>
 
+<script src="/assets/audience.js"></script>
 <script src="content/portfolio.js"></script>
 <script src="content/conversation.js"></script>
 <script>
 /* ── COUNTER ── */
 let lastQuestionCount = null;
-// This identifier lives in page memory only. Reloading starts a new visit.
-const audienceVisitId = window.crypto?.randomUUID?.().replace(/-/g, '');
 let counterRequest = 0;
 function renderCounter() {
   const el = document.getElementById('footerCounter');
@@ -1974,14 +1982,6 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // Charger le compteur — appel initial
   loadCounter();
-  if (audienceVisitId) {
-    fetch('/api/audience-visit', {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({visitId:audienceVisitId}),
-      keepalive:true,
-    }).catch(() => {});
-  }
   initChips();
 
   // Titre d'onglet dynamique
