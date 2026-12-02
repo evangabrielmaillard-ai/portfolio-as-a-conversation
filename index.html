@@ -1553,6 +1553,10 @@ function buildStockFTP() {
 
 /* ── PANELS REGISTRY ── */
 const PANELS = {
+  hermes: { label:PORTFOLIO_CASES.hermes.title, icon:'↗', sub:{fr:'VPS · Telegram · reprise',en:'VPS · Telegram · recovery'}, build:()=>buildCase('hermes') },
+  'offer-reliability': { label:PORTFOLIO_CASES['offer-reliability'].title, icon:'↗', sub:{fr:'Make · Pipedrive',en:'Make · Pipedrive'}, build:()=>buildCase('offer-reliability') },
+  'web-catalogues': { label:PORTFOLIO_CASES['web-catalogues'].title, icon:'↗', sub:{fr:'CMS · migration · passation',en:'CMS · migration · handover'}, build:()=>buildCase('web-catalogues') },
+  'web-leads': { label:PORTFOLIO_CASES['web-leads'].title, icon:'↗', sub:{fr:'Formulaires · source · CRM',en:'Forms · attribution · CRM'}, build:()=>buildCase('web-leads') },
   orders: {icon:'↗',label:{fr:'Commandes → CRM',en:'Orders → CRM'},sub:{fr:'Intégration sans intervention humaine',en:'Integration without manual intervention'},build:()=>buildCase('orders')},
   arbitrages: { icon:'⚖️', label:{fr:'Ce que je n’automatise pas',en:'What I choose not to automate'}, sub:{fr:'Volume · validation · confidentialité · mesure',en:'Volume · review · privacy · measurement'}, build:buildArbitrages },
   impact:      { icon:'💰', cat:'results', label:{fr:'Gains & limites',en:'Savings & limits'}, sub:{fr:'Gains techniques déclarés',en:'Reported technical savings'}, build:buildImpact },

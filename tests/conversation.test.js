@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const c=require('../content/conversation');
 test('landing rotates without repeating the visible set',()=>{
  const first=c.pick({landing:true,count:4});
- assert.deepEqual(first.map(q=>q.id),['proud','level','example','broke']);
+ assert.deepEqual(first.map(q=>q.id),['proud','level','hermes-pilot','catalogue-launch']);
  const next=c.pick({landing:true,count:4,seen:first.map(q=>q.id)});
  assert.ok(next.every(q=>!first.some(p=>p.id===q.id)));
 });

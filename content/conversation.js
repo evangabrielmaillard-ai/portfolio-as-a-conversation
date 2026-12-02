@@ -5,6 +5,16 @@ const Conversation = (() => {
     ['level','ai','Votre niveau en IA, concrètement ?','How would you describe your AI skills?'],
     ['example','general','Quels usages concrets faites-vous de l’IA ?','Show me what you do with AI'],
     ['broke','louche','Comment avez-vous géré un incident ?','How did you resolve a production incident?'],
+    ['hermes-pilot','hermes','Comment supervisez-vous un agent IA sur un VPS ?','How do you supervise an AI agent on a VPS?'],
+    ['hermes-retry','hermes','Que se passe-t-il si une notification échoue ?','What happens when a notification fails?'],
+    ['hermes-detail','hermes','Montrez-moi la fiche du pilote Hermes','Show me the Hermes pilot case study'],
+    ['catalogue-launch','web','Comment avez-vous modernisé Tendex et Whiptruck ?','How did you modernise Tendex and Whiptruck?'],
+    ['catalogue-verify','web','Comment avez-vous vérifié la migration des catalogues ?','How did you verify the catalogue migration?'],
+    ['catalogue-detail','web','Montrez-moi la fiche sur les catalogues et leurs CMS','Show me the catalogue and CMS case study'],
+    ['quote-retry','pipeline','Comment évitez-vous les doublons dans Pipedrive ?','How do you prevent duplicates in Pipedrive?'],
+    ['quote-reliability-detail','pipeline','Montrez-moi la fiche sur la reprise des offres incomplètes','Show me the case study on recovering incomplete quotes'],
+    ['lead-source','crm','Comment conservez-vous la source d’un formulaire dans le CRM ?','How do you preserve a form’s source in the CRM?'],
+    ['lead-detail','crm','Montrez-moi la fiche sur le flux du formulaire au CRM','Show me the form-to-CRM case study'],
     ['orders-how','orders','Comment les commandes arrivent-elles dans le CRM ?','How do orders reach the CRM?'],
     ['orders-scope','orders','Sans intervention humaine : sur quelles étapes ?','Without manual intervention: at which steps?'],
     ['orders-check','orders','Quels contrôles sur les commandes intégrées ?','How do you verify integrated orders?'],
@@ -41,11 +51,11 @@ const Conversation = (() => {
   const catalog=rows.map(([id,topic,fr,en])=>({id,topic,fr,en}));
   const topics=new Set(catalog.map(q=>q.topic));
   const normalize=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  const panelTopics={orders:'orders',pipeline:'pipeline',offres:'pipeline',agents:'ai',ai:'ai',veille:'veille',imagegen:'imagegen',louche:'louche',veilleagent:'louche',seo:'seo',matcher:'crm',prospection:'prospection',arbitrages:'limits',failures:'limits',cv:'general',career:'general'};
+  const panelTopics={hermes:'hermes','offer-reliability':'pipeline','web-catalogues':'web','web-leads':'crm',orders:'orders',pipeline:'pipeline',offres:'pipeline',agents:'ai',ai:'ai',veille:'veille',imagegen:'imagegen',louche:'louche',veilleagent:'louche',seo:'seo',matcher:'crm',prospection:'prospection',arbitrages:'limits',failures:'limits',cv:'general',career:'general'};
   function topicForPanel(panel){return panelTopics[panel] || null;}
   function detectTopic(text,fallback='general') {
     const t=normalize(text);
-    const patterns=[['orders',/commandes?|orders?|plus fier|most proud/],['pipeline',/devis|quotes?|offres? commerciales|sales offers/],['louche',/louche|incident|production issue|arnaque|scam/],['imagegen',/images?|visuels?|528/],['veille',/subvention|grants?|veille/],['seo',/seo|merchant|mesure|measurement|trafic/],['prospection',/prospect|lemlist|campagne|campaign/],['prototype',/prototype/],['crm',/crm|pipedrive/],['limits',/limites?|skills stop|competences|pas fonctionne|did not work/],['fit',/poste|recrut|our need|notre besoin|job|role/],['ai',/niveau|level|toi meme|yourself|modeles?|models?|outils?|tools?/]];
+    const patterns=[['hermes',/hermes|telegram|harness|harnais|agent ia sur un vps/],['web',/tendex|whiptruck|catalogues? industriels?|catalogue migration|migration des catalogues|catalogue.*cms/],['pipeline',/offres? incompletes?|incomplete quotes?|doublons?.*pipedrive|duplicates?.*pipedrive/],['crm',/formulaires?|wordpress.*pipedrive|form to crm/],['orders',/commandes?|orders?|plus fier|most proud/],['pipeline',/devis|quotes?|offres? commerciales|sales offers/],['louche',/louche|incident|production issue|arnaque|scam/],['imagegen',/images?|visuels?|528/],['veille',/subvention|grants?|veille/],['seo',/seo|merchant|mesure|measurement|trafic/],['prospection',/prospect|lemlist|campagne|campaign/],['prototype',/prototype/],['crm',/crm|pipedrive/],['limits',/limites?|skills stop|competences|pas fonctionne|did not work/],['fit',/poste|recrut|our need|notre besoin|job|role/],['ai',/niveau|level|toi meme|yourself|modeles?|models?|outils?|tools?/]];
     return patterns.find(([,pattern])=>pattern.test(t))?.[0] || fallback;
   }
   function pick({topic='general',asked=[],seen=[],preferred=[],count=3,landing=false}={}) {
@@ -53,7 +63,7 @@ const Conversation = (() => {
     const seenSet=new Set(seen);
     const eligible=catalog.filter(q=>![q.fr,q.en,q.id].some(s=>askedSet.has(normalize(s))));
     const preferredIds=Array.isArray(preferred)?preferred:[];
-    const initial=['proud','level','example','broke'];
+    const initial=['proud','level','hermes-pilot','catalogue-launch'];
     const scored=eligible.map((q,index)=>({q,score:
       (seenSet.has(q.id)?0:100) +
       (preferredIds.includes(q.id)?60-preferredIds.indexOf(q.id):0) +
@@ -91,6 +101,6 @@ const Conversation = (() => {
       suggestions:Array.isArray(parsed.suggestions)?[...new Set(parsed.suggestions.filter(id=>catalog.some(q=>q.id===id)))].slice(0,3):[],
       recruiter:parsed.recruiter===true,role:typeof parsed.role==='string'?parsed.role.slice(0,100):''};
   }
-  return {updated:'2026-09-25',catalog,normalize,detectTopic,topicForPanel,pick,decodeReply};
+  return {updated:'2026-12-02',catalog,normalize,detectTopic,topicForPanel,pick,decodeReply};
 })();
 if(typeof module!=='undefined')module.exports=Conversation;

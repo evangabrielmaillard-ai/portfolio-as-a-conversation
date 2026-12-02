@@ -253,6 +253,186 @@ const PORTFOLIO_CASES = {
         "Customer delivery"
       ]
     }
+  },
+  "hermes": {
+    "title": {
+      "fr": "Hermes, un agent que je peux superviser",
+      "en": "Hermes, an agent I can supervise"
+    },
+    "problem": {
+      "fr": "Piloter un agent hébergé sur un VPS et garder la trace des dossiers qui exigent une intervention.",
+      "en": "Run an agent on a VPS and keep track of cases that require intervention."
+    },
+    "contribution": {
+      "fr": "Je pilote les usages de l’agent et les règles de suivi. Je m’appuie sur des assistants pour modifier le code et tester les cas limites.",
+      "en": "I guide how the agent is used and how work is tracked. I use AI assistants to change the code and test edge cases."
+    },
+    "decision": {
+      "fr": "Je garde un dossier en attente tant que Telegram n’a pas confirmé la livraison du récapitulatif. Une relance conserve la même référence.",
+      "en": "I keep a case pending until Telegram confirms delivery of the summary. A retry keeps the same reference."
+    },
+    "architecture": {
+      "fr": "Hermes tourne sur un VPS. Je l’utilise pour la veille via MCP et le suivi via Telegram. Pour le pilote de prospection, des règles vérifient la structure du registre et identifient chaque commune par son code INSEE.",
+      "en": "Hermes runs on a VPS. I use it for monitoring through MCP and for tracking through Telegram. The outreach pilot validates the register structure and identifies each municipality by its INSEE code."
+    },
+    "results": {
+      "fr": "Les corrections du pilote ont été déployées sur le VPS. La suite de 36 tests est passée sous Linux. La reprise après une notification Telegram en échec a été testée en simulation.",
+      "en": "The pilot fixes were deployed to the VPS. All 36 tests passed on Linux. Recovery from a failed Telegram notification was tested in simulation."
+    },
+    "limits": {
+      "fr": "Le taux de réponse reste à mesurer. La simulation vérifie la reprise technique ; elle ne permet pas de mesurer l’efficacité de la campagne.",
+      "en": "Response rates are still to be measured. The simulation verifies technical recovery; it does not measure campaign effectiveness."
+    },
+    "discussion": {
+      "fr": "Quel signal vous permettrait de savoir qu’un dossier attend encore une intervention ?",
+      "en": "What signal would tell you a case still needs intervention?"
+    },
+    "steps": {
+      "fr": [
+        "Registre vérifié",
+        "Dossier identifié",
+        "Notification Telegram",
+        "Confirmation ou reprise"
+      ],
+      "en": [
+        "Validate register",
+        "Identify case",
+        "Notify via Telegram",
+        "Confirm or retry"
+      ]
+    }
+  },
+  "offer-reliability": {
+    "title": {
+      "fr": "Offres CRM : éviter les doublons et reprendre les erreurs",
+      "en": "CRM quotes: prevent duplicates and recover from errors"
+    },
+    "problem": {
+      "fr": "Une offre peut être intégrée avec un PDF mais sans toutes ses lignes. Relancer tout le flux risque alors de créer des doublons.",
+      "en": "A quote can arrive with a PDF but missing line items. Replaying the whole flow can create duplicates."
+    },
+    "contribution": {
+      "fr": "J’ai piloté le diagnostic avec l’IA et fixé la fréquence du contrôle toutes les six heures en tenant compte du coût et du rythme du flux.",
+      "en": "I guided the diagnosis with AI and set monitoring to run every six hours based on cost and workflow cadence."
+    },
+    "architecture": {
+      "fr": "Make vérifie et réserve le numéro d’offre avant de créer l’affaire. Chaque ligne a sa propre clé. Le contrôle vérifie la pièce jointe et les lignes réellement présentes dans Pipedrive.",
+      "en": "Make checks and reserves the quote number before creating the deal. Each line has its own key. Monitoring checks the attachment and the actual line items in Pipedrive."
+    },
+    "results": {
+      "fr": "La correction est en production. La reprise a été vérifiée sur des offres historiques et un rejeu a confirmé qu’une même ligne n’était pas ajoutée deux fois.",
+      "en": "The fix is in production. Recovery was checked against historical quotes, and replaying a line confirmed it was not added twice."
+    },
+    "limits": {
+      "fr": "Si le PDF et l’affaire indiquent des valeurs différentes, je fais confirmer la version de référence avant correction.",
+      "en": "If the PDF and the deal differ, I have the source of truth confirmed before correction."
+    },
+    "discussion": {
+      "fr": "Comment détectez-vous un dossier incomplet après une automatisation ?",
+      "en": "How do you detect an incomplete record after automation?"
+    },
+    "steps": {
+      "fr": [
+        "Vérifier le numéro",
+        "Créer ou retrouver l’affaire",
+        "Ajouter les lignes manquantes",
+        "Contrôler et reprendre"
+      ],
+      "en": [
+        "Check quote number",
+        "Create or find deal",
+        "Add missing lines",
+        "Check and recover"
+      ]
+    }
+  },
+  "web-catalogues": {
+    "title": {
+      "fr": "Tendex et Whiptruck : moderniser deux catalogues industriels",
+      "en": "Tendex and Whiptruck: modernising two industrial catalogues"
+    },
+    "problem": {
+      "fr": "Moderniser deux sites catalogue, rendre le contenu modifiable et préserver les parcours ainsi que les anciennes URL.",
+      "en": "Modernise two catalogue sites, make content editable and preserve user journeys and legacy URLs."
+    },
+    "contribution": {
+      "fr": "J’ai piloté les priorités sur la charte, les produits et les parcours, avec l’IA pour réaliser et itérer. J’ai demandé une documentation de passation pour le service informatique.",
+      "en": "I guided priorities around brand, products and user journeys, using AI to build and iterate. I commissioned handover documentation for IT."
+    },
+    "architecture": {
+      "fr": "Tendex utilise Django avec une interface d’administration adaptée. Whiptruck utilise Starlette et un CMS sur mesure. Les deux sites ont été déployés sur VPS.",
+      "en": "Tendex uses Django with a customised admin interface. Whiptruck uses Starlette and a custom CMS. Both sites were deployed on a VPS."
+    },
+    "results": {
+      "fr": "Pour Tendex, les 455 URL historiques ont été contrôlées et les 198 URL du sitemap répondaient lors de la bascule. Pour Whiptruck, le parcours anglais de la recherche au devis a été vérifié en recette, puis des corrections de fiches et redirections ont été vérifiées en production.",
+      "en": "For Tendex, 455 legacy URLs were checked and 198 sitemap URLs responded at cutover. For Whiptruck, the English search-to-quote journey was checked in staging, then product-page and redirect fixes were verified in production."
+    },
+    "limits": {
+      "fr": "Les vérifications portent sur la migration et l’usage. Les gains de trafic, de conversion et l’achèvement de la passation ne sont pas établis par ces contrôles.",
+      "en": "The checks cover migration and user journeys. They do not establish traffic or conversion gains, or completion of the handover."
+    },
+    "discussion": {
+      "fr": "Quels parcours et anciennes URL vérifieriez-vous avant de basculer un catalogue ?",
+      "en": "Which journeys and legacy URLs would you verify before switching a catalogue over?"
+    },
+    "steps": {
+      "fr": [
+        "Reprendre les contenus",
+        "Mettre en place le CMS",
+        "Tester les parcours et les URL",
+        "Déployer et documenter"
+      ],
+      "en": [
+        "Migrate content",
+        "Set up the CMS",
+        "Test journeys and URLs",
+        "Deploy and document"
+      ]
+    }
+  },
+  "web-leads": {
+    "title": {
+      "fr": "Du formulaire WordPress à Pipedrive",
+      "en": "From a WordPress form to Pipedrive"
+    },
+    "problem": {
+      "fr": "Retrouver dans le CRM le détail d’une demande de contact ou de devis et sa source marketing.",
+      "en": "Preserve the details and marketing source of a contact or quote request in the CRM."
+    },
+    "decision": {
+      "fr": "J’ai retenu l’intégration directe WordPress vers Pipedrive pour ces deux formulaires.",
+      "en": "I chose a direct WordPress-to-Pipedrive integration for both forms."
+    },
+    "architecture": {
+      "fr": "La notification interne contient les UTM. Le client reçoit une confirmation sans ces paramètres. Pipedrive reçoit la source et une note avec le détail de la demande.",
+      "en": "The internal notification includes UTM tags. The customer confirmation omits them. Pipedrive receives the source and a note with request details."
+    },
+    "results": {
+      "fr": "Les formulaires de contact et de devis ont été testés. J’ai confirmé que le fonctionnement attendu était opérationnel.",
+      "en": "The contact and quote forms were tested. I confirmed the expected workflow was working."
+    },
+    "limits": {
+      "fr": "La création automatique d’une organisation ou d’une affaire et la collecte du referrer et de la page d’entrée restent hors du périmètre validé.",
+      "en": "Automatic organisation and deal creation, referrer collection and landing-page tracking are outside the validated scope."
+    },
+    "discussion": {
+      "fr": "De quelles données avez-vous besoin pour suivre une demande sans alourdir le flux ?",
+      "en": "What data do you need to track a request without complicating the workflow?"
+    },
+    "steps": {
+      "fr": [
+        "Contact ou devis",
+        "Source marketing",
+        "Notification et confirmation",
+        "Note CRM"
+      ],
+      "en": [
+        "Contact or quote form",
+        "Marketing source",
+        "Notification and confirmation",
+        "CRM note"
+      ]
+    }
   }
 };
 if (typeof module !== "undefined") module.exports = PORTFOLIO_CASES;

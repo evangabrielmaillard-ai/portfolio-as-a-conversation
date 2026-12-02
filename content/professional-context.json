@@ -1,5 +1,5 @@
 {
-  "updated": "2026-09-25",
+  "updated": "2026-12-02",
   "positioning": "Pratique appliquée de l’IA : cadrer des besoins métier, utiliser des assistants pour construire et itérer, assembler des outils et examiner les résultats. Le portfolio démontre ces usages ; il ne prouve pas une expertise de chercheur ML, d’entraînement de modèles ou d’ingénieur senior sur toute la stack.",
   "authorship": "Evan pilote des travaux avec des assistants IA. Distinguer ses demandes, arbitrages et observations des implémentations réalisées par les assistants. Ne pas lui attribuer l’écriture manuelle du code ou les tests exécutés par l’assistant.",
   "facts": [
@@ -80,6 +80,36 @@
       "status": "reported_in_existing_portfolio",
       "fact": "Outil de rapprochement Pipedrive/Lemlist par email, domaine et société, avec score de confiance et vérification temporelle. Traite une absence de clé commune entre acquisition et CRM.",
       "unknowns": "Ne pas présenter un rapprochement probable comme une preuve causale d’attribution commerciale."
+    },
+    {
+      "topic": "louche",
+      "status": "deployed_project_work",
+      "fact": "Louche ou Pas a reçu un encart de soutien facultatif et des corrections de publication. Une politique de chargement des scripts plus restrictive a été déployée après observation, avec contrôles des parcours publics. Les tests ont été exécutés avec assistance IA.",
+      "unknowns": "Aucun taux de précision, taux de conversion, revenu ou trafic actuel indépendamment vérifié. Les tests publics ne couvrent pas le backoffice authentifié."
+    },
+    {
+      "topic": "seo",
+      "status": "deliverable_prepared_with_ai",
+      "fact": "Analyse croisée des devis, contacts, recherches internes, données GA4 et Search Console par familles produit. Relecture critique des dénominateurs et de la distinction visibilité, clics et demandes. Le renommage de catégories est proposé comme un test.",
+      "unknowns": "Les données commerciales restent internes. Les rapprochements ne prouvent pas la causalité et ne garantissent pas des gains de trafic."
+    },
+    {
+      "topic": "automation",
+      "status": "deliverable_prepared_with_ai",
+      "fact": "Atelier PDF local avec interface Tkinter pour fusionner ou découper des documents sans modifier les originaux. Les opérations ont été testées avec assistance IA. Un catalogue HTML des outils internes et une procédure de mise à jour ont aussi été préparés.",
+      "unknowns": "Adoption et gains de temps non mesurés. Pas de chemins internes ni de fichiers de travail à publier."
+    },
+    {
+      "topic": "crm",
+      "status": "analysis_only",
+      "fact": "Analyse d’un connecteur entre un ERP et Pipedrive. Les échanges ERP passent par fichiers CSV, les échanges CRM par API. Recommandations de mapping et d’essais sur copie préparées pour le service informatique.",
+      "unknowns": "Modification du connecteur et mise en production non vérifiées."
+    },
+    {
+      "topic": "veille",
+      "status": "deliverable_prepared_with_ai",
+      "fact": "Extraction d’un catalogue à partir du marquage de subvention existant et rattachement des variantes à leurs gammes, avec mention explicite de l’héritage.",
+      "unknowns": "Un marquage ou un héritage dans le fichier ne confirme pas l’éligibilité réglementaire d’une variante."
     }
   ]
 }
